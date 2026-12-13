@@ -2,7 +2,7 @@ import type { Chapter } from "./profile";
 
 type Showcase = [string,string,string,string,string,string,string];
 const showcases: Showcase[] = [
-  ["/solutions/device-as-a-service","Device as a Service","Enterprise telecom","I map the journey from sign-in and device selection to quotation, acceptance and fulfillment at e&.","Quote acceptance creates an order handoff. A versioned quote, the accepting party and the verification status give operations the information needed to progress it.","device-order","/demo/device-order"],
+  ["/solutions/device-as-a-service","Device as a Service","Enterprise telecom","I worked on the live e& Device as a Service platform, from demand discovery and lead-to-order through delivery, in-life support and exit.","Quote acceptance creates an order handoff. A versioned quote, the accepting party and the verification status give operations the information needed to progress it.","device-order","/demo/device-order"],
   ["/expertise/enterprise-architecture","Enterprise product architecture","Enterprise systems","I translate business process maps into requirements, ownership boundaries and integration decisions.","Separate authentication, role checks and approval authority. Trace quote acceptance through order orchestration, provisioning and fulfillment with a shared reference.","device-order","/tools/role-access"],
   ["/expertise/islamic-fintech","Islamic digital financing ecosystem","Islamic finance case study","My work at Greens Fin included digital financing journeys. At Tahakam I contributed to adapting eight FinTech products for Islamic finance requirements.","The illustrative architecture connects merchant checkout, eligibility, acquisition evidence, contract acceptance and a repayment ledger. The customer sees the asset cost, agreed profit and total price before accepting. Contract and Shariah review apply to each implementation.","murabaha","/solutions/islamic-bnpl"],
   ["/expertise/artificial-intelligence","AI product design and automation","Independent work and research","My independent work spans AI-assisted business planning, conversational assistants and intention-based workflows.","Separate generated suggestions from approved actions. Record relevant context, the user's approval and the outcome so users can revisit a decision.","virtualiec","/products/virtualiec"],
@@ -24,8 +24,8 @@ const showcases: Showcase[] = [
 const caseEvidence: Record<string, Chapter["sections"]> = {
   "/solutions/device-as-a-service": [
     ["The delivery challenge", "Enterprise and SMB orders involve different verification and approval steps. After quote acceptance, operations needs to know what was agreed, what checks remain and who owns the next decision."],
-    ["My role and deliverables", "I coordinate business, engineering and operations at e&. My work includes process maps, solution designs, user stories and acceptance criteria for lead-to-order and order-to-delivery."],
-    ["What the demo demonstrates", "Use fictional devices to build a quote, approve it and follow the fulfillment handoff. The walkthrough illustrates the decision points with sample data."],
+    ["My role and deliverables", "I coordinate business, engineering and operations across discovery, quoting and RFQs, order fulfillment, support and exit. My work includes process maps, solution designs, user stories and acceptance criteria, with journeys for trade-in, device buyback and managed services."],
+    ["What the demo demonstrates", "Use fictional devices to build a quote, approve it and follow the fulfillment handoff. This public walkthrough covers just that part of the lifecycle and does not show the internal production system."],
   ],
   "/expertise/islamic-fintech": [
     ["The product challenge", "A buyer needs to understand the price, terms and next step before accepting an offer. Operations needs an auditable record of acquisition, eligibility, agreement and servicing."],
