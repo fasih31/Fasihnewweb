@@ -70,7 +70,7 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#039;");
 }
 
-const LINKEDIN_PROFILE_URL = "https://ae.linkedin.com/in/fasihurrehman05";
+const LINKEDIN_PROFILE_URL = "https://www.linkedin.com/in/fasihurrehman-pm";
 const LINKEDIN_ARTICLES_URL = `${LINKEDIN_PROFILE_URL}/recent-activity/articles/`;
 const LINKEDIN_ACTIVITY_URL = `${LINKEDIN_PROFILE_URL}/recent-activity/`;
 

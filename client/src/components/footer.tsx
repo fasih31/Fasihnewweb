@@ -7,7 +7,7 @@ const destinations = [
   ["Device-order demo","/demo/device-order"], ["Portfolio guide","/ask"], ["About me", "/about"], ["Career history", "/career"], ["Domain experience", "/expertise"],
   ["Education", "/education"], ["Research", "/research"], ["Independent projects", "/projects"],
   ["Delivery notebook", "/notes"], ["Writing", "/blog"], ["Personal resources", "/resources"], ["Contact", "/contact"],
-  ["LinkedIn", "https://www.linkedin.com/in/fasihurrehman05"],
+  ["LinkedIn", "https://www.linkedin.com/in/fasihurrehman-pm"],
   ["GitHub", "https://github.com/fasih31"],
 ];
 export function Footer() {

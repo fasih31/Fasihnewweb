@@ -195,7 +195,7 @@ export function ContactSection() {
             </CardContent>
           </Card>
 
-          <aside><h3 className="text-2xl mb-3">Email me directly</h3><a className="underline" href="mailto:fasih31@gmail.com">fasih31@gmail.com</a><p role="status" className="my-4">{notice}</p><h3 className="text-2xl mb-3">Find me on LinkedIn</h3><a className="underline" href="https://www.linkedin.com/in/fasihurrehman05">Fasih ur Rehman ↗</a></aside>
+          <aside><h3 className="text-2xl mb-3">Email me directly</h3><a className="underline" href="mailto:fasih31@gmail.com">fasih31@gmail.com</a><p role="status" className="my-4">{notice}</p><h3 className="text-2xl mb-3">Find me on LinkedIn</h3><a className="underline" href="https://www.linkedin.com/in/fasihurrehman-pm">Fasih ur Rehman ↗</a></aside>
         </div>
       </div>
     </section>
