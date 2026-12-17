@@ -1,5 +1,4 @@
 import { notebookFeed, sitemap } from "./portfolio-html";
-import { storage } from "./storage";
 import express, { type Request, Response, NextFunction } from "express";
 import compression from "compression";
 import path from "path";
@@ -207,11 +206,20 @@ app.use((req, res, next) => {
   app.get("/robots.txt",(_req,res)=>res.type("text/plain").sendFile(path.resolve(__dirname,"../client/public/robots.txt")));
   app.use("/admin",(_req,res,next)=>{res.set("X-Robots-Tag","noindex");next();});
   app.get("/notebook.xml",(_req,res)=>res.type("application/rss+xml").send(notebookFeed()));
-  app.get("/sitemap.xml",async (_req,res) => {
-    let paths:string[] = [];
-    try { paths=(await storage.getAllArticles(true)).map(a=>"/blog/"+encodeURIComponent(a.slug)); }
-    catch { /* Static pages remain available when the article store is offline. */ }
-    res.type("application/xml").send(sitemap(paths));
+  // Core discovery should not depend on the article database being available.
+  const publicSitemap = sitemap();
+  app.get("/sitemap.xml", (_req,res) => res.type("application/xml").send(publicSitemap));
+  // Keep outdated PDF URLs out of search and point readers to the public web résumé.
+  app.use((req,res,next) => {
+    let pathname:string;
+    try { pathname = decodeURIComponent(req.path).toLowerCase(); } catch { return next(); }
+    if (["/static/media/resume.fd8a4a27bdebeb9915d8.pdf",
+      "/attached_assets/fasih ur rehman resume_1761533879218.pdf",
+      "/attached_assets/fasih_1761533879218.pdf",
+      "/attached_assets/fasih ur rehman - cv-1_1761140201663.pdf"].includes(pathname)) {
+      return res.redirect(301, "/resume");
+    }
+    next();
   });
   const server = await registerRoutes(app);
 

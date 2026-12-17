@@ -1,5 +1,6 @@
 import React from "react";
 import { careerOverview } from "./career-overview";
+import { linkedinProfileUrl } from "./profile";
 
 const features = [
   { image: "devices", company: "e& · UAE", title: "From quote to device order", caption: "See how I map quote acceptance, verification and fulfillment across business and operations teams.", href: "/solutions/device-as-a-service" },
@@ -15,7 +16,7 @@ export function HomeCover() {
           <h1>Fasih <span>ur Rehman</span></h1>
           <p className="cover-position">Product leader and solution architect</p>
           <p className="cover-lead">I lead enterprise device-ordering delivery at e& (Etisalat). My experience spans Islamic fintech product design, enterprise technology delivery, and independent AI products.</p>
-          <nav className="cover-actions" aria-label="Introduction"><a href="/resume">Read my résumé</a><a href="#portfolio">See selected work</a><a href="/contact">Get in touch</a></nav>
+          <nav className="cover-actions" aria-label="Introduction"><a href="/resume">Read my résumé</a><a href="#portfolio">See selected work</a><a href="/contact">Get in touch</a><a href={linkedinProfileUrl}>LinkedIn</a></nav>
         </div>
         <aside className="cover-companion" aria-label="Portfolio assistant">
           <h2>Ask Fasih</h2>

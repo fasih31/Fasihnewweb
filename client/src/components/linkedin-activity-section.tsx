@@ -75,7 +75,7 @@ export function LinkedInActivitySection() {
 
         <div className="text-center">
           <Button size="lg" className="bg-[#0077b5] hover:bg-[#006399] text-white" asChild>
-            <a href="https://ae.linkedin.com/in/fasihurrehman05/recent-activity/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/in/fasihurrehman-pm/recent-activity/" target="_blank" rel="noopener noreferrer">
               <Linkedin className="h-5 w-5 mr-2" />
               Follow for More Updates
             </a>

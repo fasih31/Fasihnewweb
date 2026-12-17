@@ -24,6 +24,7 @@ export interface Chapter {
   path: string; title: string; label: string; intro: string; sections: [string,string][];
   links: [string,string][]; image?: string;
 }
+export const linkedinProfileUrl = "https://www.linkedin.com/in/fasihurrehman-pm";
 export const portrait = "/profile/fasih.webp";
 const image = (name: string) => "/work/" + name + ".webp";
 function chapter(path:string,title:string,label:string,intro:string,sections:[string,string][],links:[string,string][],art?:string): Chapter {
@@ -93,7 +94,7 @@ export const about = chapter("/about","About me","Fasih ur Rehman · PMP","I’m
   ["Karachi","In Pakistan I worked across commerce, education and Islamic finance. As a developer I dealt with implementation details. Later I owned product roadmaps, coordinated with suppliers and advisors, and managed programmes for professional learners."],
   ["Saudi Arabia and the UAE","At Tahakam I worked between enterprise clients and delivery teams. Today at e& (Etisalat), I bring those experiences together in enterprise telecom, coordinating product journeys, solution design, reviews and delivery."],
   ["Why I write about AI and product work","On LinkedIn I wrote about a question I face in delivery: if a team can produce requirements or prototypes faster, what actually improves for the customer? For a business ordering devices, one measure I would look at is how often an accepted quotation reaches fulfilment without anyone having to ask for the same information again."],
-  ["How I work","I trace a customer action through the people and systems behind it. At e&, that means following a quotation through acceptance, verification and fulfilment. In Islamic finance, it meant coordinating product requirements with specialist review. In both settings, the next person needs to know what decision was made and what they can act on."]],[["Full career history","/career"],["My LinkedIn profile","https://www.linkedin.com/in/fasihurrehman05/"],["Education and credentials","/education"],["My independent projects","/projects"]],portrait);
+  ["How I work","I trace a customer action through the people and systems behind it. At e&, that means following a quotation through acceptance, verification and fulfilment. In Islamic finance, it meant coordinating product requirements with specialist review. In both settings, the next person needs to know what decision was made and what they can act on."]],[["Full career history","/career"],["My LinkedIn profile","https://www.linkedin.com/in/fasihurrehman-pm/"],["Education and credentials","/education"],["My independent projects","/projects"]],portrait);
 export const rolePages = roles.map(role => {
   const detail = roleDetails[role.title+" · "+role.company] ?? roleDetails[role.company];
   return chapter("/career/"+detail.slug,role.title+" at "+role.company,role.dates+" · "+role.domain,detail.headline+".",detail.sections,[
@@ -141,7 +142,7 @@ export function parentOf(c:Chapter): [string,string] {
 }
 export function schemaFor(c:Chapter) {
   const origin = "https://iamfasih.com", url=origin+c.path;
-  const person = {"@type":"Person","@id":origin+"/#fasih",name:home.title,jobTitle:"Senior Project Manager",worksFor:{"@type":"Organization",name:"e& (Etisalat)"},image:origin+portrait,url:origin+"/",sameAs:["https://www.linkedin.com/in/fasihurrehman05","https://github.com/fasih31"]};
+  const person = {"@type":"Person","@id":origin+"/#fasih",name:home.title,jobTitle:"Senior Project Manager",worksFor:{"@type":"Organization",name:"e& (Etisalat)"},image:origin+portrait,url:origin+"/",sameAs:[linkedinProfileUrl,"https://github.com/fasih31"]};
   const profile=c===home||c===about||c===recruiterProfile;
   const papers=c===research?publications.map(p=>({"@type":"ScholarlyArticle","@id":p.url,url:p.url,headline:p.title,datePublished:p.year,author:p.authors.map(name=>({"@type":"Person",name})),isPartOf:{"@type":"Periodical",name:p.journal}})):[];
   const parent=parentOf(c);

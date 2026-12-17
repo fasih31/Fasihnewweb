@@ -71,8 +71,8 @@ export function AboutSection() {
                 variant="outline"
                 asChild
               >
-                <a href="/attached_assets/Fasih ur Rehman - CV-1_1761140201663.pdf" download="Fasih_ur_Rehman_Resume.pdf">
-                  Download Resume
+                <a href="/resume">
+                  View Résumé
                 </a>
               </Button>
             </div>

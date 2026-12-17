@@ -14,10 +14,6 @@
       "destination": "/api/portfolio-answer"
     },
     {
-      "source": "/sitemap.xml",
-      "destination": "https://fasihnewweb.onrender.com/sitemap.xml"
-    },
-    {
       "source": "/api/:path*",
       "destination": "https://fasihnewweb.onrender.com/api/:path*"
     },
@@ -35,6 +31,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/static/media/resume.fd8a4a27bdebeb9915d8.pdf",
+      "destination": "/resume",
+      "permanent": true
+    },
     {
       "source": "/solutions/daas",
       "destination": "/domains/telecom",

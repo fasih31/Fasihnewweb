@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
-import { portfolioHtml, publicPages, notebookFeed } from "../server/portfolio-html";
+import { portfolioHtml, publicPages, notebookFeed, sitemap } from "../server/portfolio-html";
 
 const output="dist/public";
 const template=await readFile(join(output,"index.html"),"utf8");
@@ -18,3 +18,4 @@ const robots=await readFile(join(output,"robots.txt"),"utf8");
 await writeFile(join(output,"robots.txt"),robots+"\nSitemap: https://iamfasih.com/interactive-sitemap.xml\n");
 
 await writeFile(join(output,"notebook.xml"),notebookFeed());
+await writeFile(join(output,"sitemap.xml"),sitemap());
