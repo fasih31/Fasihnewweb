@@ -57,3 +57,9 @@ body:has(.writing-hub){background:#f9f7fb;color:var(--desk-ink)}
 #hub-grok-status:empty{margin:0}
 
 #hub-search-all:not([hidden]){display:inline-block;margin:.3rem 0 .3rem 1rem;font-weight:700}
+
+.article-contents { max-width:67ch; margin:0 0 2rem; padding:.85rem 1.15rem; border:1px solid #e1d7eb; border-radius:.75rem; background:#fbf7fd; }
+.article-contents p { font-weight:700; color:#382453; margin:0 0 .3rem; }
+.article-contents ul { padding-left:1.25rem; margin:.3rem 0; }
+.article-contents li + li { margin-top:.23rem; }
+.prose h2[id] { scroll-margin-top:1rem; }
