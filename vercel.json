@@ -66,6 +66,10 @@
       "destination": "/editorial-render/what-an-ai-audit-trail-should-record"
     },
     {
+      "source": "/blog/answers",
+      "destination": "/editorial-render/answers"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/app"
     }

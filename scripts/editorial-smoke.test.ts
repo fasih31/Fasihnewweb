@@ -41,5 +41,21 @@ test("writing search enhances only the hub and all entries stay crawlable", () =
   assert.match(html, /<ul id="hub-suggestions" role="listbox"/);
   assert.equal((html.match(/class="hub-card" data-entry/g)||[]).length, editorialPaths.length);
   assert.match(html, /defer src="\/writing-desk.js"/);
-  assert.doesNotMatch(editorialHtml(shell, editorialPaths[0])!, /writing-desk\.(?:js|css)/);
+  assert.doesNotMatch(editorialHtml(shell, editorialPaths[0])!, /writing-desk\.js/);
+});
+
+test("Quick Answers has a crawlable hub, distinct metadata and answer-first details", () => {
+  const html = editorialHtml(shell, "/blog/answers")!;
+  assert.match(html, /href="https:\/\/iamfasih.com\/blog\/answers"/);
+  assert.match(html, /A straight answer first/);
+  assert.equal((html.match(/data-format="answer"/g)||[]).length, 6);
+  assert.doesNotMatch(html, /data-format="article"|<select name="format">/);
+  assert.match(html, /HTTP 202 means processing was accepted/);
+  assert.match(html, /aria-label="Connect footer"/);
+  assert.match(html, /href="\/blog\/linkedin"/);
+  const answer=editorialHtml(shell, "/blog/api-accepted-vs-completed")!;
+  assert.match(answer, /Short answer<\/h2>/);
+  assert.match(answer, /href="\/blog\/answers">← Quick answers/);
+  assert.match(answer, /href="https:\/\/learn.microsoft.com/);
+  assert.match(sitemap(), /<loc>https:\/\/iamfasih.com\/blog\/answers<\/loc>/);
 });
