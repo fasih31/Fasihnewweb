@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { editorialHtml, editorialPaths } from "../server/editorial-html";
+import { editorial } from "../shared/editorial";
 import { sitemap } from "../server/portfolio-html";
 
 const shell = '<!doctype html><html lang="en"><head><title>Template</title></head><body><div id="root"></div><script type="module" crossorigin src="/assets/index.js"></script></body></html>';
@@ -48,7 +49,7 @@ test("Quick Answers has a crawlable hub, distinct metadata and answer-first deta
   const html = editorialHtml(shell, "/blog/answers")!;
   assert.match(html, /href="https:\/\/iamfasih.com\/blog\/answers"/);
   assert.match(html, /A straight answer first/);
-  assert.equal((html.match(/data-format="answer"/g)||[]).length, 6);
+  assert.equal((html.match(/data-format="answer"/g)||[]).length, editorial.filter(entry=>entry.kind==="answer").length);
   assert.doesNotMatch(html, /data-format="article"|<select name="format">/);
   assert.match(html, /HTTP 202 means processing was accepted/);
   assert.match(html, /aria-label="Connect footer"/);
@@ -58,4 +59,19 @@ test("Quick Answers has a crawlable hub, distinct metadata and answer-first deta
   assert.match(answer, /href="\/blog\/answers">← Quick answers/);
   assert.match(answer, /href="https:\/\/learn.microsoft.com/);
   assert.match(sitemap(), /<loc>https:\/\/iamfasih.com\/blog\/answers<\/loc>/);
+});
+
+test("writing displays articles first, quick answers in a separate lane, and a privacy-safe research fallback", () => {
+  const html=editorialHtml(shell, "/blog")!;
+  assert.match(html, /Ask anything/);
+  const defaultGrid=html.split('<ul id="hub-results"')[1].split("</ul>")[0];
+  assert.equal((defaultGrid.match(/data-format="article"/g)||[]).length, editorial.filter(entry=>entry.kind==="article").length);
+  assert.doesNotMatch(defaultGrid,/data-format="answer"/);
+  assert.match(html, /id="hub-answer-lane" aria-labelledby="hub-answer-title" hidden/);
+  const answerGrid=html.split('<ul id="hub-answer-results"')[1].split("</ul>")[0];
+  assert.equal((answerGrid.match(/data-format="answer"/g)||[]).length, editorial.filter(entry=>entry.kind==="answer").length);
+  assert.match(html, /id="hub-grok" hidden/);
+  assert.match(html, /href="https:\/\/grok\.com\/" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /id="hub-grok-copy"/);
+  assert.match(editorialHtml(shell, "/blog/answers")!, /id="hub-search-all" href="\/blog" hidden/);
 });
