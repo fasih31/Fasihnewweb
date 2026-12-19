@@ -1,6 +1,6 @@
 import React from "react";
 import { careerOverview } from "./career-overview";
-import { linkedinProfileUrl } from "./profile";
+import { homePositioning, linkedinProfileUrl } from "./profile";
 
 const features = [
   { image: "devices", company: "e& · UAE", title: "From quote to device order", caption: "See how I map quote acceptance, verification and fulfillment across business and operations teams.", href: "/solutions/device-as-a-service" },
@@ -14,9 +14,9 @@ export function HomeCover() {
       <header className="cover-intro" id="about">
         <div className="cover-copy"><p className="cover-role">Enterprise product leadership · UAE</p>
           <h1>Fasih <span>ur Rehman</span></h1>
-          <p className="cover-position">Product leader and solution architect</p>
+          <p className="cover-position">{homePositioning}</p>
           <p className="cover-lead">I lead enterprise device-ordering delivery at e& (Etisalat). My experience spans Islamic fintech product design, enterprise technology delivery, and independent AI products.</p>
-          <nav className="cover-actions" aria-label="Introduction"><a href="/resume">Read my résumé</a><a href="#portfolio">See selected work</a><a href="/contact">Get in touch</a><a href={linkedinProfileUrl}>LinkedIn</a></nav>
+          <nav className="cover-actions" aria-label="Introduction"><a href="/resume">Read my résumé</a><a href="/case-studies">Case studies</a><a href="/contact">Contact</a><a href={linkedinProfileUrl}>LinkedIn</a></nav>
         </div>
         <aside className="cover-companion" aria-label="Portfolio assistant">
           <h2>Ask Fasih</h2>
@@ -34,7 +34,7 @@ export function HomeCover() {
         <div><dt>Credential</dt><dd>Project Management Professional (PMP)</dd></div>
       </dl>
       <section id="portfolio" className="cover-section">
-        <div className="cover-heading"><h2>Selected work</h2><a href="/career">Career history ↗</a></div>
+        <div className="cover-heading"><h2>Selected work</h2><a href="/case-studies">All case studies ↗</a></div>
         <div className="cover-cards">{features.map(f=><a href={f.href} key={f.href}>
           <div className="cover-photo"><img src={f.image==='virtualiec'?'/work/virtualiec.webp':'/work/cover-'+f.image+'.webp'} alt="" width="600" height="600" loading="lazy"/></div>
           <small>{f.company}</small><h3>{f.title}</h3><p>{f.caption}</p>
@@ -44,7 +44,7 @@ export function HomeCover() {
         <div className="cover-fields">{careerOverview.map(s=><div key={s.field}><h3>{s.field}</h3>{s.roles.map(([title,href])=><a key={href} href={href}>{title} ↗</a>)}</div>)}</div>
       </section>
       <section className="cover-section"><div className="cover-heading"><h2>Innovation Lab</h2></div><nav className="cover-actions" aria-label="Interactive portfolio"><a href="/innovation-lab">Explore products and tools</a><a href="/ask">Ask Fasih</a></nav></section>
-      <nav className="cover-shelf" aria-label="More from Fasih"><a href="/notes">Delivery notebook ↗</a><a href="/research">Published research ↗</a><a href="/education">Education ↗</a><a href="/projects">Independent projects ↗</a></nav>
+      <nav className="cover-shelf" aria-label="More from Fasih"><a href="/about">About Fasih ↗</a><a href="/research">Published research ↗</a><a href="/notes">Delivery notebook ↗</a><a href="/education">Education ↗</a><a href="/projects">Independent projects ↗</a></nav>
     </div>
   </main>;
 }

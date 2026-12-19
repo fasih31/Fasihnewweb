@@ -128,7 +128,8 @@ export const aliases: Record<string,string> = {
   "/project/3": "/domains/ai-ml", "/project/4": "/domains/fintech",
   "/project/5": "/domains/edtech", "/project/6": "/domains/ecommerce",
 };
-export const titleFor = (c:Chapter) => c === home ? "Fasih ur Rehman | Enterprise Product Leadership, AI & Islamic FinTech" : c.title + " | Fasih ur Rehman";
+export const homePositioning = "Product Architect & Delivery Lead";
+export const titleFor = (c:Chapter) => c === home ? home.title + " | " + homePositioning : c.title + " | Fasih ur Rehman";
 export function parentOf(c:Chapter): [string,string] {
   if(showcasePages.includes(c)) return ["Case studies","/case-studies"];
   if(innovationPages.includes(c)) return ["Innovation lab","/innovation-lab"];
