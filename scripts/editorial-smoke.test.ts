@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { editorialHtml, editorialPaths } from "../server/editorial-html";
+import { sitemap } from "../server/portfolio-html";
+
+const shell = '<!doctype html><html lang="en"><head><title>Template</title></head><body><div id="root"></div><script type="module" crossorigin src="/assets/index.js"></script></body></html>';
+
+test("editorial hub links all 10 unique essays and answers plus archive", () => {
+  const html = editorialHtml(shell, "/blog")!;
+  assert.equal(new Set(editorialPaths).size, 10);
+  for (const path of editorialPaths) assert.ok(html.includes('href="' + path + '"'), path);
+  assert.match(html, /href="\/blog\/linkedin"/);
+  assert.match(html, /Quick answers/);
+  assert.doesNotMatch(html, /type="module"/);
+});
+test("article pages render a visible byline, article markup, and self-canonical", () => {
+  for (const path of editorialPaths) {
+    const html = editorialHtml(shell, path)!;
+    assert.match(html, /<article>/);
+    assert.equal((html.match(/<h1>/g) || []).length, 1);
+    assert.match(html, /rel="author" href="\/about">Fasih ur Rehman/);
+    assert.ok(html.includes('rel="canonical" href="https://iamfasih.com' + path + '"'));
+    assert.match(html, /"@type":"BlogPosting"/);
+    assert.doesNotMatch(html, /QAPage|FAQPage|type="module"/);
+  }
+  assert.equal(editorialHtml(shell, "/blog/unrelated-linkedin-post"), undefined);
+});
+test("sitemap includes the editorial routes without adding a second blog hub", () => {
+  const xml = sitemap();
+  for (const path of editorialPaths) assert.ok(xml.includes('<loc>https://iamfasih.com' + path + '</loc>'), path);
+  assert.equal((xml.match(/<loc>https:\/\/iamfasih\.com\/blog<\/loc>/g) || []).length, 1);
+});

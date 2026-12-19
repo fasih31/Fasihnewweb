@@ -1,3 +1,4 @@
+import { editorialHtml, editorialPaths } from "./editorial-html";
 import { Navigation } from "../client/src/components/navigation";
 import { deliveryNotes } from "../shared/delivery-notes";
 import { ChapterHeading, artFor } from "../shared/chapter-heading";
@@ -17,9 +18,11 @@ export function notebookFeed() {
   return '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Fasih ur Rehman — Delivery notebook</title><link>'+origin+'/notes</link><description>Field notes on enterprise telecom, fintech, ICT and education products.</description><language>en</language>'+items.join('')+'</channel></rss>';
 }
 export function sitemap(extra:string[]=[]) {
-  return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Array.from(new Set([...publicPages.map(c=>c.path),...extra])).map(p=>'<url><loc>'+esc(origin+p)+'</loc></url>').join('')+'</urlset>';
+  return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Array.from(new Set([...publicPages.map(c=>c.path),...editorialPaths,...extra])).map(p=>'<url><loc>'+esc(origin+p)+'</loc></url>').join('')+'</urlset>';
 }
 export function portfolioHtml(template:string,path="/") {
+  const writing=editorialHtml(template,path);
+  if (writing) return writing;
   const c=publicPages.find(c=>c.path===path);
   if (!c) return;
   const title=esc(titleFor(c)), desc=esc(c.intro), url=origin+c.path;

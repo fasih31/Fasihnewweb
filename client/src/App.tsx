@@ -58,6 +58,7 @@ function Router() {
         <Route path="/work/:slug" component={WorkStory} />
         <Route path="/blog" component={BlogPage} />
         <Route path="/admin"><Helmet><meta name="robots" content="noindex"/></Helmet><AdminDashboard/></Route>
+        <Route path="/blog/linkedin" component={BlogPage} />
         <Route path="/blog/:slug" component={BlogArticle} />
         <Route path="/tools" component={Tools} />
         <Route path="/calculators" component={Calculators} />

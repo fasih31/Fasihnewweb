@@ -26,6 +26,46 @@
       "destination": "/app"
     },
     {
+      "source": "/blog/ai-workflow-outcome-verification",
+      "destination": "/editorial-render/ai-workflow-outcome-verification"
+    },
+    {
+      "source": "/blog/device-as-a-service-lifecycle",
+      "destination": "/editorial-render/device-as-a-service-lifecycle"
+    },
+    {
+      "source": "/blog/when-should-ai-agents-ask-for-approval",
+      "destination": "/editorial-render/when-should-ai-agents-ask-for-approval"
+    },
+    {
+      "source": "/blog/device-as-a-service-vs-leasing",
+      "destination": "/editorial-render/device-as-a-service-vs-leasing"
+    },
+    {
+      "source": "/blog/product-architect-vs-project-manager",
+      "destination": "/editorial-render/product-architect-vs-project-manager"
+    },
+    {
+      "source": "/blog/ai-to-human-handoff-customer-support",
+      "destination": "/editorial-render/ai-to-human-handoff-customer-support"
+    },
+    {
+      "source": "/blog/choose-first-enterprise-ai-pilot",
+      "destination": "/editorial-render/choose-first-enterprise-ai-pilot"
+    },
+    {
+      "source": "/blog/lead-to-order-vs-order-to-delivery",
+      "destination": "/editorial-render/lead-to-order-vs-order-to-delivery"
+    },
+    {
+      "source": "/blog/api-accepted-vs-completed",
+      "destination": "/editorial-render/api-accepted-vs-completed"
+    },
+    {
+      "source": "/blog/what-an-ai-audit-trail-should-record",
+      "destination": "/editorial-render/what-an-ai-audit-trail-should-record"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/app"
     }
