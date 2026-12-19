@@ -34,14 +34,25 @@ export function editorialHtml(template: string, path: string) {
     const isAnswer=article.kind==="answer";
     const lead=isAnswer && article.body[0] && !article.body[0].startsWith("### ") && /^\*\*My answer:\*\*/i.test(article.body[0])
       ? article.body[0].replace(/^\*\*My answer:\*\*\s*/i,"") : "";
-    const body = (lead ? article.body.slice(1) : article.body).map(block => block.startsWith("### ")
-      ? "<h2>"+asMarkup(block.slice(4))+"</h2>"
-      : "<p>"+asMarkup(block)+"</p>").join("");
+    const headingIds = new Map<string, number>();
+    const toc: { id: string; text: string }[] = [];
+    const body = (lead ? article.body.slice(1) : article.body).map(block => {
+      if (!block.startsWith("### ")) return "<p>"+asMarkup(block)+"</p>";
+      const text = block.slice(4);
+      const slug = text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+      const count = (headingIds.get(slug) || 0) + 1;
+      headingIds.set(slug, count);
+      const id = "section-" + slug + (count === 1 ? "" : "-" + count);
+      toc.push({ id, text });
+      return '<h2 id="'+id+'">'+asMarkup(text)+'</h2>';
+    }).join("");
+    const contents = !isAnswer && toc.length >= 3 ? '<nav class="article-contents" aria-label="On this page"><p>On this page</p><ul>'+
+      toc.map(({id,text})=>'<li><a href="#'+id+'">'+escape(text)+'</a></li>').join("")+'</ul></nav>' : "";
     const graph = { "@context":"https://schema.org","@type":"BlogPosting",headline:article.title,
       description:article.description, url:canonical, mainEntityOfPage:canonical,
       image:origin+"/profile/fasih.webp", author:{"@type":"Person","@id":origin+"/#fasih",name:author,url:origin+"/about"} };
     const main = '<main id="main-content" class="detail"><article><a class="back" href="'+(isAnswer?quickAnswersPath:hub)+'">← '+(isAnswer?"Quick answers":"All writing")+'</a><p class="label">'+labelFor(article)+'</p><h1>'+
-      escape(article.title)+'</h1><p class="byline">By <a rel="author" href="/about">'+escape(author)+'</a></p><div class="prose">'+(lead?'<section class="quick-answer-lead" aria-label="Short answer"><h2>Short answer</h2><p>'+asMarkup(lead)+'</p></section>':'')+body+
+      escape(article.title)+'</h1><p class="byline">By <a rel="author" href="/about">'+escape(author)+'</a></p>'+contents+'<div class="prose">'+(lead?'<section class="quick-answer-lead" aria-label="Short answer"><h2>Short answer</h2><p>'+asMarkup(lead)+'</p></section>':'')+body+
       '</div><aside class="related" aria-label="Related reading"><h2>Read next</h2><ul>'+internalLinks(article.links)+'</ul></aside></article></main>';
     return assemble(template, article.searchTitle, article.description, canonical, "article", graph, main);
   }

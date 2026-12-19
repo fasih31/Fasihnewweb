@@ -75,3 +75,20 @@ test("writing displays articles first, quick answers in a separate lane, and a p
   assert.match(html, /id="hub-grok-copy"/);
   assert.match(editorialHtml(shell, "/blog/answers")!, /id="hub-search-all" href="\/blog" hidden/);
 });
+
+test("detail pages have unique jump sections while quick answers stay answer-first", () => {
+  for (const entry of editorial) {
+    const html=editorialHtml(shell, entry.path)!;
+    const ids=[...html.matchAll(/<h2 id="(section-[^"]+)"/g)].map(match=>match[1]);
+    assert.equal(new Set(ids).size, ids.length, entry.path);
+    if (entry.kind === "article") {
+      assert.ok(ids.length >= 3, entry.path);
+      assert.match(html, /aria-label="On this page"/);
+      for(const id of ids) assert.ok(html.includes('href="#'+id+'"'), entry.path+" #"+id);
+    } else {
+      assert.match(html, /aria-label="Short answer">/);
+      assert.doesNotMatch(html, /aria-label="On this page"/);
+      assert.ok(ids.length > 0, entry.path);
+    }
+  }
+});
