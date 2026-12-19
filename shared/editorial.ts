@@ -913,5 +913,187 @@ export const editorial: Editorial[] = [
     "topic": "Platforms & delivery",
     "terms": "change communication cohort notice first login help support training",
     "shortAnswer": "Tell the affected group what changes, when it changes, what they need to do and where to get help. State what stays the same if that prevents confusion."
+  },
+  {
+    "title": "How to spot a queue backlog before customers feel it",
+    "kind": "article",
+    "body": [
+      "A queue can absorb a burst, but it cannot make work finish faster than the consumers can process it. The first question is not how many items are waiting. It is whether the work still has time to meet the promise made to the customer.",
+      "### Set the alert using time left",
+      "Imagine a provisioning service promises to process complete requests in 30 minutes. If an eligible request has already waited 20 minutes and provisioning usually needs eight, there may be only two minutes left to intervene. Track the age of the oldest eligible item by queue or service tier, plus a high percentile to show whether the oldest item is an exception. Measure end-to-end elapsed time separately: queue age does not include work already running.",
+      "### Tell a burst from a blocked consumer",
+      "Compare arrivals with successful completions in the same window. If 200 eligible jobs arrive per minute and 250 complete, a backlog of 1,000 could drain in roughly 20 minutes at those rates, assuming spare capacity persists and retries do not add work. If completions stay below arrivals, waiting is not a recovery plan. Check the constrained step before adding workers: scaling consumers that all call the same rate-limited supplier can increase retries instead of throughput. [Azure’s queue-based load-leveling pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) explains why queueing and processing capacity need to be designed together.",
+      "### Put a decision beside each signal",
+      "Give the on-call owner a clear first action: look for a recent release or dependency limit, isolate consistently failing jobs, or temporarily pause non-urgent work. Where jobs intentionally wait for a scheduled date, exclude them from immediate-service age or label them separately. [Google’s monitoring guidance](https://sre.google/sre-book/monitoring-distributed-systems/) frames latency and saturation as complementary signals. Test the alert with a controlled burst and a stopped consumer, and verify both the alert and what the operator is expected to do."
+    ],
+    "path": "/blog/designing-queue-backlog-alerts",
+    "description": "Use queue age, arrival rate and completion rate to catch delayed enterprise work while there is still time to act.",
+    "searchTitle": "How to spot a queue backlog before customers feel it | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Choose a backlog alert signal",
+        "href": "/blog/queue-depth-or-oldest-message-age"
+      },
+      {
+        "text": "Distinguish critical work from failures",
+        "href": "/blog/when-to-use-a-dead-letter-queue"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "queue backlog oldest message consumer saturation lead time processing delay alerts"
+  },
+  {
+    "title": "How to publish an order event without losing it between systems",
+    "kind": "article",
+    "body": [
+      "An ordering service can save a customer’s order and still fail to notify fulfillment. Sending the event first just reverses the problem: fulfillment might hear about an order that the database never committed. For changes that must travel together, make the order update and the record of the event part of the same transaction.",
+      "### Write the order and a pending event together",
+      "In a common design, the order service saves the order and an outbox entry to the same transactional database. The entry contains a stable event ID, the order ID and the minimum data the recipient needs. A separate relay publishes committed events and tracks its progress. If the database transaction rolls back, neither the order change nor its event remains. If the broker is temporarily unavailable, the committed outbox entry is still there. [AWS’s transactional outbox guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) describes both an outbox table and a change-data-capture variant.",
+      "### Assume a recipient can see the same event twice",
+      "Consider a relay that publishes successfully, then crashes before recording its progress. It may send the event again when it restarts. Fulfillment should store the event ID alongside the resulting change where possible, so a replay does not create a second shipment. If a later event arrives first, use the order’s version or another explicit ordering rule rather than assuming the broker always preserves business sequence.",
+      "### Rehearse the two failures you care about",
+      "First, stop the relay after saving an example order and check that it publishes when the relay returns. Second, simulate a duplicate delivery and confirm fulfillment creates only one instruction. Track the age of unpublished committed events, give prolonged failures a named owner, and periodically reconcile orders that never reached fulfillment. This pattern closes one particular gap; it does not guarantee that downstream work succeeded."
+    ],
+    "path": "/blog/transactional-outbox-for-order-events",
+    "description": "Use a transactional outbox when an order update and its downstream notification must agree.",
+    "searchTitle": "How to publish an order event without losing it between systems | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Know when the outbox is warranted",
+        "href": "/blog/when-to-use-a-transactional-outbox"
+      },
+      {
+        "text": "Do not confuse event delivery with completed work",
+        "href": "/blog/what-does-an-outbox-not-guarantee"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "event notification dual write database transaction relay outbox order integration at least once"
+  },
+  {
+    "title": "Should a queue alert on depth or oldest message age?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Use oldest eligible message age to judge deadline risk and queue depth to judge the volume of work still waiting. Use both when the service has a completion promise.",
+      "### What to check",
+      "Five stalled requests can miss an SLA even when a depth threshold of 100 never fires. Exclude scheduled work from immediate-service age and check completion rate before deciding whether more workers will help. [Reference](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)."
+    ],
+    "path": "/blog/queue-depth-or-oldest-message-age",
+    "description": "Pick backlog signals based on customer deadlines and work eligibility.",
+    "searchTitle": "Should a queue alert on depth or oldest message age? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/designing-queue-backlog-alerts"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "queue metrics age backlog depth lateness oldest",
+    "shortAnswer": "Use oldest eligible message age to judge deadline risk and queue depth to judge the volume of work still waiting. Use both when the service has a completion promise."
+  },
+  {
+    "title": "When should a failed job go to a dead-letter queue?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Move a job out of the normal retry path when it repeatedly fails or cannot be processed without a correction. Keep the failure reason and assign someone to investigate it.",
+      "### What to check",
+      "A bad account mapping needs a correction, not infinite retries. Record the event ID and failure reason without exposing sensitive payload unnecessarily. Replay only after fixing the cause and checking that repeating the operation is safe. [Reference](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues)."
+    ],
+    "path": "/blog/when-to-use-a-dead-letter-queue",
+    "description": "Separate repeatable processing failures from temporary outages so healthy work can continue.",
+    "searchTitle": "When should a failed job go to a dead-letter queue? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/designing-queue-backlog-alerts"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "dlq poison message attempts invalid payload quarantine retry",
+    "shortAnswer": "Move a job out of the normal retry path when it repeatedly fails or cannot be processed without a correction. Keep the failure reason and assign someone to investigate it."
+  },
+  {
+    "title": "Will adding more workers always clear a backlog faster?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** No. Extra workers help when worker capacity is the bottleneck. If they share a saturated database or a rate-limited supplier, adding concurrency can make useful throughput worse.",
+      "### What to check",
+      "Compare successful completions per minute before and after a controlled increase. If throttling rises but completions do not, reduce concurrency or work with the dependency owner rather than retrying harder. [Reference](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)."
+    ],
+    "path": "/blog/does-more-workers-always-clear-a-backlog",
+    "description": "Check which resource limits successful completions before adding consumers.",
+    "searchTitle": "Will adding more workers always clear a backlog faster? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/designing-queue-backlog-alerts"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "consumer scaling concurrency rate limit throughput backlog",
+    "shortAnswer": "No. Extra workers help when worker capacity is the bottleneck. If they share a saturated database or a rate-limited supplier, adding concurrency can make useful throughput worse."
+  },
+  {
+    "title": "When is a transactional outbox worth using?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Use it when a committed business change must reliably produce an event and the database and broker cannot participate in one shared commit. For optional analytics, the extra delivery machinery may not be justified.",
+      "### What to check",
+      "A saved order without a fulfillment event is a material gap. A dropped nonessential click measurement usually is not. Define what the business must be able to recover before choosing the pattern. [Reference](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)."
+    ],
+    "path": "/blog/when-to-use-a-transactional-outbox",
+    "description": "Choose the pattern when losing the event would leave systems in disagreement.",
+    "searchTitle": "When is a transactional outbox worth using? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/transactional-outbox-for-order-events"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "dual write outbox when use atomic database event",
+    "shortAnswer": "Use it when a committed business change must reliably produce an event and the database and broker cannot participate in one shared commit. For optional analytics, the extra delivery machinery may not be justified."
+  },
+  {
+    "title": "Does a transactional outbox guarantee exactly-once fulfillment?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** No. An outbox helps preserve the event when the originating change commits. A relay can still publish it twice, and downstream processing can still fail.",
+      "### What to check",
+      "Use a stable event ID or business key to recognize a previously applied action; test duplicate delivery against a real downstream state change, not just the message handler’s response. [Reference](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)."
+    ],
+    "path": "/blog/what-does-an-outbox-not-guarantee",
+    "description": "Understand the difference between recording an event reliably and performing a business action once.",
+    "searchTitle": "Does a transactional outbox guarantee exactly-once fulfillment? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/transactional-outbox-for-order-events"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "outbox delivery guarantees duplicate event fulfillment idempotency",
+    "shortAnswer": "No. An outbox helps preserve the event when the originating change commits. A relay can still publish it twice, and downstream processing can still fail."
+  },
+  {
+    "title": "What should you monitor in a transactional outbox?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Monitor the age of the oldest unpublished committed event, relay failures and orders that never reach the downstream system. Queue health alone cannot show whether the event was ever published.",
+      "### What to check",
+      "A quiet broker can look healthy while a stopped relay leaves new events in the database. Give the application owner a way to compare committed orders with published or received event IDs. [Reference](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)."
+    ],
+    "path": "/blog/what-to-monitor-in-a-transactional-outbox",
+    "description": "Detect stalled event publishing before downstream teams see missing orders.",
+    "searchTitle": "What should you monitor in a transactional outbox? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/transactional-outbox-for-order-events"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "outbox metrics relay lag unpublished pending events reconciliation",
+    "shortAnswer": "Monitor the age of the oldest unpublished committed event, relay failures and orders that never reach the downstream system. Queue health alone cannot show whether the event was ever published."
   }
 ];
