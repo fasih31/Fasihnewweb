@@ -30,3 +30,16 @@ test("sitemap includes the editorial routes without adding a second blog hub", (
   for (const path of editorialPaths) assert.ok(xml.includes('<loc>https://iamfasih.com' + path + '</loc>'), path);
   assert.equal((xml.match(/<loc>https:\/\/iamfasih\.com\/blog<\/loc>/g) || []).length, 1);
 });
+
+test("writing search enhances only the hub and all entries stay crawlable", () => {
+  const html = editorialHtml(shell, "/blog")!;
+  assert.match(html, /<form role="search" id="writing-search">/);
+  assert.match(html, /role="combobox" aria-autocomplete="list"/);
+  assert.match(html, /<select name="topic">/);
+  assert.match(html, /<select name="format">/);
+  assert.match(html, /<select name="sort">/);
+  assert.match(html, /<ul id="hub-suggestions" role="listbox"/);
+  assert.equal((html.match(/class="hub-card" data-entry/g)||[]).length, editorialPaths.length);
+  assert.match(html, /defer src="\/writing-desk.js"/);
+  assert.doesNotMatch(editorialHtml(shell, editorialPaths[0])!, /writing-desk\.(?:js|css)/);
+});
