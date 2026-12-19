@@ -59,3 +59,17 @@ test("Quick Answers has a crawlable hub, distinct metadata and answer-first deta
   assert.match(answer, /href="https:\/\/learn.microsoft.com/);
   assert.match(sitemap(), /<loc>https:\/\/iamfasih.com\/blog\/answers<\/loc>/);
 });
+
+test("writing displays articles first, quick answers in a separate lane, and a privacy-safe research fallback", () => {
+  const html=editorialHtml(shell, "/blog")!;
+  assert.match(html, /Ask anything/);
+  const defaultGrid=html.split('<ul id="hub-results"')[1].split("</ul>")[0];
+  assert.equal((defaultGrid.match(/data-format="article"/g)||[]).length, 4);
+  assert.doesNotMatch(defaultGrid,/data-format="answer"/);
+  assert.match(html, /id="hub-answer-lane" aria-labelledby="hub-answer-title" hidden/);
+  const answerGrid=html.split('<ul id="hub-answer-results"')[1].split("</ul>")[0];
+  assert.equal((answerGrid.match(/data-format="answer"/g)||[]).length, 6);
+  assert.match(html, /id="hub-grok" hidden/);
+  assert.match(html, /href="https:\/\/grok\.com\/" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /id="hub-grok-copy"/);
+});

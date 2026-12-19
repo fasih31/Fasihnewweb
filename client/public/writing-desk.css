@@ -43,3 +43,15 @@ body:has(.writing-hub){background:#f9f7fb;color:var(--desk-ink)}
 .writing-footer nav h2{font:750 .75rem/1.45 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#60586d;margin:0 0 .18rem}
 @media(max-width:42rem){.answer-library .hub-grid{grid-template-columns:1fr}.writing-footer .writing-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}}
 @media(max-width:35rem){.answer-library .hub-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.answer-library .hub-filters button{justify-self:start}}
+
+.hub-lane-title{margin:1.3rem 0 .8rem;color:#392955}
+#hub-answer-lane:not([hidden]){margin-top:1.45rem;border-top:1px solid #dfd4eb;padding-top:.35rem}
+.hub-answer-directory{display:inline-flex;align-items:center;gap:.4rem;margin:.75rem 0;color:#52348b;font-weight:700}
+.hub-answer-directory svg,.hub-grok-actions svg{width:1em;height:1em}
+#hub-grok{margin-top:1.1rem;padding:1.1rem 1.3rem;border:1px solid #b8a5d5;border-radius:1rem;background:#f5effb}
+#hub-grok p{max-width:65ch}
+.hub-grok-actions{display:flex;align-items:center;gap:.75rem 1rem;flex-wrap:wrap}
+.hub-grok-actions button{padding:.45rem .8rem;border:1px solid #b8a5d5;border-radius:.5rem;background:#fff;color:#452c73;font-weight:700;cursor:pointer}
+.hub-grok-actions a{display:inline-flex;align-items:center;gap:.35rem}
+#hub-grok-prompt{width:100%;min-height:7rem;padding:.6rem;border:1px solid #b8a5d5;border-radius:.45rem}
+#hub-grok-status:empty{margin:0}
