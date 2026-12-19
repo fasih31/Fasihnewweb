@@ -1,0 +1,157 @@
+(() => {
+  'use strict';
+  const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const stop = new Set(['a','an','the','to','of','and','is','in','for','what','how','does','do','my','when','i']);
+  const tokens = text => normalize(text).split(' ').filter(Boolean);
+  const variants = (a,b) => {
+    if (a.length < 4 || Math.abs(a.length-b.length)>1) return false;
+    if (a.length>b.length) return variants(b,a);
+    let i=0; while(i<a.length&&a[i]===b[i]) i++;
+    if (a.length!==b.length) return a.slice(i)===b.slice(i+1);
+    return a.slice(i+1)===b.slice(i+1) || (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  };
+  function score(entry, value) {
+    const q = normalize(value);
+    const query = [...new Set(tokens(q))];
+    const meaningful = query.filter(t=>!stop.has(t));
+    if (!query.length) return 0;
+    let total = 0;
+    for (const term of meaningful.length ? meaningful : query) {
+      let match = 0;
+      if (entry.titleTokens.has(term)) match = 13;
+      else if (entry.metaTokens.has(term)) match = 8;
+      else if (term.length>=2 && [...entry.titleTokens].some(w=>w.startsWith(term))) match = 6;
+      else if (entry.bodyTokens.has(term)) match = 4;
+      else if (term.length>=3 && [...entry.metaTokens].some(w=>w.startsWith(term))) match = 3;
+      else if ([...entry.titleTokens,...entry.metaTokens].some(w=>variants(term,w))) match = 1;
+      if (!match) return -1;
+      total += match;
+    }
+    return total + (entry.title.includes(q) ? 24 : 0);
+  }
+  const controls = document.querySelector('[data-hub-controls]');
+  if(!controls) return;
+  const form = controls.querySelector('form');
+  const {q:input,topic,format,sort} = form.elements;
+  const grid = document.querySelector('#hub-results');
+  const suggestions = document.querySelector('#hub-suggestions');
+  const empty = document.querySelector('#hub-empty');
+  const count = document.querySelector('#hub-count');
+  const feature = document.querySelector('#hub-feature');
+  const more = document.querySelector('#hub-more');
+  const pageSize = 9;
+  let limit = pageSize, active = -1, selected = [];
+  const all = [...grid.querySelectorAll('[data-entry]')].map((el, i) => {
+    const link = el.querySelector('h3 a');
+    const title = link.textContent;
+    return {el,i,link,title:normalize(title),titleTokens:new Set(tokens(title)),
+      metaTokens:new Set(tokens(el.querySelector('p').textContent+' '+el.dataset.topic+' '+(el.dataset.terms||'').split('\n')[0].slice(0,200))),
+      bodyTokens:new Set(tokens(el.dataset.terms||'')), format:el.dataset.format, topic:el.dataset.topic,
+      read:Number.parseInt(el.querySelector('.hub-card-foot').textContent,10)};
+  });
+  const params = new URLSearchParams(location.search);
+  input.value = (params.get('q') || '').slice(0,120);
+  for (const el of [topic,format,sort]) {
+    if ([...el.options].some(option=>option.value===params.get(el.name))) el.value=params.get(el.name);
+  }
+  input.maxLength = 120;
+  function matches() {
+    return all.filter(e=>(!topic.value || e.topic===topic.value)&&(!format.value || e.format===format.value))
+      .map(e=>({e,rank:score(e,input.value)})).filter(x=>x.rank>=0);
+  }
+  function filtered() {
+    return matches().sort((a,b)=>sort.value==='title'?a.e.title.localeCompare(b.e.title):
+      sort.value==='short'? a.e.read-b.e.read || b.rank-a.rank || a.e.i-b.e.i :
+      b.rank-a.rank || a.e.i-b.e.i).map(x=>x.e);
+  }
+  function updateUrl() {
+    const url=new URL(location.href);
+    for(const el of [input,topic,format,sort]) {
+      const value=el.value.trim();
+      if(value && !(el===sort&&value==='relevance')) url.searchParams.set(el.name,value);
+      else url.searchParams.delete(el.name);
+    }
+    if (url.href!==location.href) history.replaceState(null,'',url);
+  }
+  function display() {
+    const result=filtered();
+    const shown=result.slice(0,limit);
+    const visible=new Set(shown);
+    for(const entry of all) entry.el.hidden=!visible.has(entry);
+    for(const entry of shown) grid.append(entry.el);
+    empty.hidden=result.length!==0;
+    more.hidden=shown.length===result.length;
+    more.textContent=more.hidden?'Show more':'Show more ('+(result.length-shown.length)+' left)';
+    feature.hidden=Boolean(normalize(input.value)||topic.value||format.value||sort.value!=='relevance');
+    count.textContent=result.length+(result.length===1?' piece':' pieces')+
+      (shown.length<result.length?' · showing '+shown.length:'');
+    updateUrl();
+  }
+  function mark(index) {
+    active=index;
+    for (const [i,node] of [...suggestions.children].entries()) node.setAttribute('aria-selected',String(i===index));
+    if(index<0) input.removeAttribute('aria-activedescendant');
+    else {
+      const option=suggestions.children[index];
+      input.setAttribute('aria-activedescendant',option.id);
+      option.scrollIntoView({block:'nearest'});
+    }
+  }
+  function close() {
+    suggestions.hidden=true;
+    input.setAttribute('aria-expanded','false');
+    mark(-1);
+  }
+  function suggest() {
+    if(normalize(input.value).length<2) {close();return;}
+    selected=matches().sort((a,b)=>b.rank-a.rank||a.e.i-b.e.i).slice(0,5).map(x=>x.e);
+    if(!selected.length){close();return;}
+    suggestions.replaceChildren(...selected.map((entry,i)=>{
+      const node=document.createElement('li');
+      node.id='hub-suggestion-'+i;
+      node.setAttribute('role','option');
+      node.append(document.createTextNode(entry.link.textContent));
+      const badge=document.createElement('small');
+      badge.textContent=(entry.format==='article'?'Article':'Quick answer')+' · '+entry.topic;
+      node.append(badge);
+      node.addEventListener('mousedown',ev=>ev.preventDefault());
+      node.addEventListener('click',()=>location.assign(entry.link.href));
+      return node;
+    }));
+    suggestions.hidden=false;
+    input.setAttribute('aria-expanded','true');
+    mark(-1);
+  }
+  input.addEventListener('input',()=>{limit=pageSize;display();suggest();});
+  input.addEventListener('focus',suggest);
+  input.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !suggestions.hidden){event.preventDefault();close();return;}
+    if(!['ArrowDown','ArrowUp'].includes(event.key)) return;
+    if(suggestions.hidden) suggest();
+    if(suggestions.hidden) return;
+    event.preventDefault();
+    const n=selected.length;
+    mark(event.key==='ArrowDown'?(active+1)%n:(active<0?n-1:(active-1+n)%n));
+  });
+  form.addEventListener('focusout',event=>{if(event.relatedTarget!==input) close();});
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if (!suggestions.hidden && active>=0) {location.assign(selected[active].link.href);return;}
+    close();display();
+    document.querySelector('#writing-library').scrollIntoView({block:'start',behavior:'instant'});
+  });
+  form.addEventListener('change',event=>{if(event.target===input)return;limit=pageSize;close();display();});
+  form.addEventListener('reset',event=>{
+    event.preventDefault();input.value='';topic.value='';format.value='';sort.value='relevance';
+    limit=pageSize;close();display();input.focus();
+  });
+  document.querySelector('#hub-empty-reset').addEventListener('click',()=>form.reset());
+  more.addEventListener('click',()=>{
+    const firstNew=filtered()[limit];
+    limit+=pageSize;
+    display();
+    firstNew?.link.focus({preventScroll:true});
+  });
+  controls.hidden=false;
+  display();
+})();
