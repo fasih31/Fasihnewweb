@@ -51,7 +51,12 @@
 .folio-about,.story-intro { display:grid; grid-template-columns:1fr 1.5fr; gap:2rem; }
 .folio-about div p:first-child { margin-top:0; }
 .folio-directory a { display:block; margin:.65rem 0; }
-.folio-footer nav { display:flex; flex-wrap:wrap; gap:.7rem 1.3rem; margin:1.25rem 0; }
+.folio-footer-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem 2rem; margin:1.25rem 0; }
+.folio-footer-links h2 { font-weight:600; margin:0 0 .5rem; }
+.folio-footer-links ul { display:flex; flex-wrap:wrap; gap:.4rem 1.15rem; margin:0; padding:0; list-style:none; }
+.folio-footer-links a { display:inline-block; padding:.2rem 0; text-underline-offset:.2em; }
+.folio-bar nav a[aria-current] { text-decoration:underline; text-underline-offset:.35em; }
+@media (max-width:680px) { .folio-footer-links { grid-template-columns:1fr; } }
 .folio-footer small { margin-right:auto; }.newsletter-wrap { padding-bottom:2rem; }
 .story { padding-block:112px 64px; }.story h1 { font-size:clamp(3rem,6vw,6rem); line-height:1; }
 .story-intro { grid-template-columns:2fr 1fr; align-items:center; margin:2rem 0; }

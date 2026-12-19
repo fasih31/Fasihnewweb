@@ -1,15 +1,25 @@
 import { useLocation } from "wouter";
-import { resources } from "@shared/profile";
+import { linkedinProfileUrl, resources } from "@shared/profile";
 import { AuthButton } from "./auth-dialog";
 import { ThemeToggle } from "./theme-toggle";
 
-const destinations = [
-  ["Device-order demo","/demo/device-order"], ["Portfolio guide","/ask"], ["About me", "/about"], ["Career history", "/career"], ["Domain experience", "/expertise"],
-  ["Education", "/education"], ["Research", "/research"], ["Independent projects", "/projects"],
-  ["Delivery notebook", "/notes"], ["Writing", "/blog"], ["Personal resources", "/resources"], ["Contact", "/contact"],
-  ["LinkedIn", "https://www.linkedin.com/in/fasihurrehman-pm"],
-  ["GitHub", "https://github.com/fasih31"],
-];
+const groups = [
+  { title: "Work", links: [
+    ["About me", "/about"], ["Career history", "/career"], ["Résumé", "/resume"],
+    ["Case studies", "/case-studies"], ["Domain experience", "/expertise"],
+    ["Innovation Lab", "/innovation-lab"], ["Independent projects", "/projects"],
+    ["Device-order demo", "/demo/device-order"], ["Education", "/education"],
+  ] },
+  { title: "Writing", links: [
+    ["Writing library", "/blog"], ["Quick answers", "/blog/answers"],
+    ["Delivery notebook", "/notes"], ["Notebook RSS", "/notebook.xml"],
+    ["Published research", "/research"], ["LinkedIn article archive", "/blog/linkedin"],
+  ] },
+  { title: "Connect", links: [
+    ["Contact", "/contact"], ["LinkedIn", linkedinProfileUrl], ["GitHub", "https://github.com/fasih31"],
+    ["Portfolio guide", "/ask"], ["Personal resources", "/resources"],
+  ] },
+] as const;
 export function Footer() {
   const [path]=useLocation();
   const resource=resources.find(item=>item.path===path);
@@ -20,7 +30,12 @@ export function Footer() {
       <a href="/career">Explore my career ↗</a>
     </nav></div></section>}<footer className="folio-footer"><div className="folio-width">
     <p className="folio-brand">Fasih ur Rehman</p>
-    <nav aria-label="Resources">{destinations.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
+    <nav className="folio-footer-links" aria-label="Footer navigation">
+      {groups.map(({ title, links }) => <div key={title}>
+        <h2>{title}</h2>
+        <ul>{links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+      </div>)}
+    </nav>
     <div className="footer-settings"><small>© {new Date().getFullYear()} Fasih ur Rehman</small><ThemeToggle /><AuthButton /></div>
   </div></footer></>;
 }
