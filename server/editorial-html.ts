@@ -4,7 +4,8 @@ const origin = "https://iamfasih.com";
 const author = "Fasih ur Rehman";
 const hub = "/blog";
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]!));
-const asMarkup = (s: string) => escape(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+const asMarkup = (s: string) => escape(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+|\/(?!\/)[^)\s]+)\)/g, '<a href="$2">$1</a>')
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 const labelFor = (p: Editorial) => p.kind === "article" ? "Article" : "Quick answer";
 export const editorialPaths = editorial.map(entry => entry.path);
 const internalLinks = (links: Editorial["links"]) =>
