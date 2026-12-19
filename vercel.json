@@ -186,6 +186,38 @@
       "destination": "/editorial-render/what-to-tell-users-before-a-rollout"
     },
     {
+      "source": "/blog/designing-queue-backlog-alerts",
+      "destination": "/editorial-render/designing-queue-backlog-alerts"
+    },
+    {
+      "source": "/blog/transactional-outbox-for-order-events",
+      "destination": "/editorial-render/transactional-outbox-for-order-events"
+    },
+    {
+      "source": "/blog/queue-depth-or-oldest-message-age",
+      "destination": "/editorial-render/queue-depth-or-oldest-message-age"
+    },
+    {
+      "source": "/blog/when-to-use-a-dead-letter-queue",
+      "destination": "/editorial-render/when-to-use-a-dead-letter-queue"
+    },
+    {
+      "source": "/blog/does-more-workers-always-clear-a-backlog",
+      "destination": "/editorial-render/does-more-workers-always-clear-a-backlog"
+    },
+    {
+      "source": "/blog/when-to-use-a-transactional-outbox",
+      "destination": "/editorial-render/when-to-use-a-transactional-outbox"
+    },
+    {
+      "source": "/blog/what-does-an-outbox-not-guarantee",
+      "destination": "/editorial-render/what-does-an-outbox-not-guarantee"
+    },
+    {
+      "source": "/blog/what-to-monitor-in-a-transactional-outbox",
+      "destination": "/editorial-render/what-to-monitor-in-a-transactional-outbox"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/app"
     }
