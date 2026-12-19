@@ -40,8 +40,8 @@ function card(entry: Editorial, showAnswer: boolean) {
   return '<li class="hub-card" data-entry data-format="'+entry.kind+'" data-topic="'+esc(topicFor(entry))+'" data-aliases="'+esc(entry.terms || aliases[slug(entry)] || "")+'" data-terms="'+esc(text)+'"><article><div class="hub-meta"><span class="hub-chip">'+(entry.kind==="article"?"Article":"Quick answer")+'</span><span>'+esc(topicFor(entry))+'</span></div><h3><a href="'+esc(entry.path)+'">'+esc(entry.title)+'</a></h3><p>'+esc(showAnswer?answer:entry.description)+'</p><div class="hub-card-foot">'+readMins+' min read'+(showAnswer?'<a href="'+esc(entry.path)+'" aria-label="Read full answer: '+esc(entry.title)+'">Full answer '+jump+'</a>':jump)+'</div></article></li>';
 }
 export function editorialHub(answersOnly = false) {
-  // Show the latest additions first in the dedicated answer directory; keep article and feature order stable.
-  const entries=answersOnly?editorial.filter(p=>p.kind==="answer").sort((a,b)=>Number(Boolean(b.shortAnswer))-Number(Boolean(a.shortAnswer))):editorial;
+  // Browse newest catalogue additions first, independently of the editor’s pick.
+  const entries=editorial.filter(p=>!answersOnly||p.kind==="answer").reverse();
   const featured = editorial.find(p=>p.kind==="article") || editorial[0];
   const all = [...new Set(entries.map(topicFor))].sort();
   return '<main id="main-content" class="writing-hub'+(answersOnly?' answer-library':'')+'">'+

@@ -134,6 +134,58 @@
       "destination": "/editorial-render/why-track-reopened-support-cases"
     },
     {
+      "source": "/blog/what-counts-as-release-readiness",
+      "destination": "/editorial-render/what-counts-as-release-readiness"
+    },
+    {
+      "source": "/blog/help-desk-sla-response-vs-restore",
+      "destination": "/editorial-render/help-desk-sla-response-vs-restore"
+    },
+    {
+      "source": "/blog/how-to-design-rollout-cohorts",
+      "destination": "/editorial-render/how-to-design-rollout-cohorts"
+    },
+    {
+      "source": "/blog/how-to-write-a-release-stop-rule",
+      "destination": "/editorial-render/how-to-write-a-release-stop-rule"
+    },
+    {
+      "source": "/blog/what-counts-as-service-restored",
+      "destination": "/editorial-render/what-counts-as-service-restored"
+    },
+    {
+      "source": "/blog/what-makes-a-good-rollout-cohort",
+      "destination": "/editorial-render/what-makes-a-good-rollout-cohort"
+    },
+    {
+      "source": "/blog/what-belongs-in-release-evidence",
+      "destination": "/editorial-render/what-belongs-in-release-evidence"
+    },
+    {
+      "source": "/blog/when-to-disable-feature-vs-rollback",
+      "destination": "/editorial-render/when-to-disable-feature-vs-rollback"
+    },
+    {
+      "source": "/blog/what-starts-the-incident-clock",
+      "destination": "/editorial-render/what-starts-the-incident-clock"
+    },
+    {
+      "source": "/blog/how-to-handoff-an-active-incident",
+      "destination": "/editorial-render/how-to-handoff-an-active-incident"
+    },
+    {
+      "source": "/blog/why-not-use-an-average-for-response-time",
+      "destination": "/editorial-render/why-not-use-an-average-for-response-time"
+    },
+    {
+      "source": "/blog/when-to-pause-a-cohort-with-no-errors",
+      "destination": "/editorial-render/when-to-pause-a-cohort-with-no-errors"
+    },
+    {
+      "source": "/blog/what-to-tell-users-before-a-rollout",
+      "destination": "/editorial-render/what-to-tell-users-before-a-rollout"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/app"
     }

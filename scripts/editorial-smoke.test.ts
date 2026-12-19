@@ -104,3 +104,13 @@ test("every writing detail has an exact Vercel rewrite before the legacy blog ca
     assert.equal(match[0].destination,"/editorial-render/"+path.split("/").at(-1),path);
   }
 });
+
+test("the newest article and answer are listed before older cards without changing the featured slot", () => {
+  const lastArticle=[...editorial].reverse().find(entry=>entry.kind==="article")!;
+  const lastAnswer=[...editorial].reverse().find(entry=>entry.kind==="answer")!;
+  const blog=editorialHtml(shell,"/blog")!;
+  const answers=editorialHtml(shell,"/blog/answers")!;
+  assert.equal((blog.split('<ul id="hub-results"')[1].match(/<h3><a href="([^"]+)"/)||[])[1],lastArticle.path);
+  assert.equal((answers.split('<ul id="hub-results"')[1].match(/<h3><a href="([^"]+)"/)||[])[1],lastAnswer.path);
+  assert.ok(blog.split('id="hub-feature"')[1].split("</aside>")[0].includes('href="'+editorial.find(entry=>entry.kind==="article")!.path+'"'));
+});
