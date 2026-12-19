@@ -23,3 +23,23 @@ body:has(.writing-hub){background:#f9f7fb;color:var(--desk-ink)}
 @media(max-width:52rem){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:35rem){.hub-hero{min-height:20rem}.hub-art{width:58%;right:-16%;opacity:.36}.hub-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-control-title span:last-child{display:none}.hub-feature-link{display:none}.hub-grid{grid-template-columns:1fr}.hub-query{gap:.35rem}.hub-query button{padding:.5rem .65rem}}
 @media(prefers-reduced-motion:reduce){.hub-card article{transition:none}}
+.hub-views{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.1rem 0}
+.hub-views a{display:inline-flex;gap:.45rem;align-items:center;border:1px solid #dfd4eb;border-radius:999px;padding:.43rem .85rem;text-decoration:none;background:#fffdfa;font-weight:700;font-size:.88rem}
+.hub-views a[aria-current=page]{background:#ece4f8;border-color:#b8a5d5;color:#452c73}
+.hub-views a span{border-radius:999px;background:#e3f3eb;color:#255645;padding:.03rem .37rem;font-size:.75rem}
+.answer-library .hub-hero{min-height:17rem}.answer-library .hub-hero h1{font-size:clamp(3.3rem,7vw,6rem)}
+.answer-library .hub-filters{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+.answer-library .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.answer-library .hub-card article{border-top:3px solid #a8d4bf}
+.answer-library .hub-card p{font-size:1rem;color:#3a3544}
+.answer-library .hub-card-foot a{display:inline-flex;align-items:center;gap:.35rem;color:#52348b;font-weight:700}
+.quick-answer-lead{margin:0 0 1.6rem;padding:1.05rem 1.2rem;border-left:4px solid #74a98e;background:#edf6ef;border-radius:0 .75rem .75rem 0;color:#23392d}
+.quick-answer-lead h2{font:750 .78rem/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .25rem}
+.quick-answer-lead p{margin:0}
+.writing-footer .writing-footer-inner{display:grid;grid-template-columns:minmax(12rem,1.55fr) repeat(3,minmax(0,1fr));gap:1.4rem;align-items:start;padding-block:2.4rem}
+.writing-footer .writing-footer-brand{display:block;padding:0}
+.writing-footer-brand>a{font-weight:750;color:#221b32}.writing-footer-brand p{margin:.4rem 0 0;font-size:.90rem;color:#60586d}
+.writing-footer nav{display:grid;gap:.38rem;font-size:.9rem}
+.writing-footer nav h2{font:750 .75rem/1.45 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#60586d;margin:0 0 .18rem}
+@media(max-width:42rem){.answer-library .hub-grid{grid-template-columns:1fr}.writing-footer .writing-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}}
+@media(max-width:35rem){.answer-library .hub-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.answer-library .hub-filters button{justify-self:start}}

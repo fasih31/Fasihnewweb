@@ -33,6 +33,7 @@
   if(!controls) return;
   const form = controls.querySelector('form');
   const {q:input,topic,format,sort} = form.elements;
+  const answersOnly = !format;
   const grid = document.querySelector('#hub-results');
   const suggestions = document.querySelector('#hub-suggestions');
   const empty = document.querySelector('#hub-empty');
@@ -51,12 +52,12 @@
   });
   const params = new URLSearchParams(location.search);
   input.value = (params.get('q') || '').slice(0,120);
-  for (const el of [topic,format,sort]) {
+  for (const el of [topic,format,sort].filter(Boolean)) {
     if ([...el.options].some(option=>option.value===params.get(el.name))) el.value=params.get(el.name);
   }
   input.maxLength = 120;
   function matches() {
-    return all.filter(e=>(!topic.value || e.topic===topic.value)&&(!format.value || e.format===format.value))
+    return all.filter(e=>(!topic.value || e.topic===topic.value)&&(!format?.value || e.format===format.value))
       .map(e=>({e,rank:score(e,input.value)})).filter(x=>x.rank>=0);
   }
   function filtered() {
@@ -66,7 +67,7 @@
   }
   function updateUrl() {
     const url=new URL(location.href);
-    for(const el of [input,topic,format,sort]) {
+    for(const el of [input,topic,format,sort].filter(Boolean)) {
       const value=el.value.trim();
       if(value && !(el===sort&&value==='relevance')) url.searchParams.set(el.name,value);
       else url.searchParams.delete(el.name);
@@ -82,8 +83,8 @@
     empty.hidden=result.length!==0;
     more.hidden=shown.length===result.length;
     more.textContent=more.hidden?'Show more':'Show more ('+(result.length-shown.length)+' left)';
-    feature.hidden=Boolean(normalize(input.value)||topic.value||format.value||sort.value!=='relevance');
-    count.textContent=result.length+(result.length===1?' piece':' pieces')+
+    if (feature) feature.hidden=Boolean(normalize(input.value)||topic.value||format?.value||sort.value!=='relevance');
+    count.textContent=result.length+(answersOnly?(result.length===1?' answer':' answers'):(result.length===1?' piece':' pieces'))+
       (shown.length<result.length?' · showing '+shown.length:'');
     updateUrl();
   }
@@ -142,7 +143,7 @@
   });
   form.addEventListener('change',event=>{if(event.target===input)return;limit=pageSize;close();display();});
   form.addEventListener('reset',event=>{
-    event.preventDefault();input.value='';topic.value='';format.value='';sort.value='relevance';
+    event.preventDefault();input.value='';topic.value='';if(format) format.value='';sort.value='relevance';
     limit=pageSize;close();display();input.focus();
   });
   document.querySelector('#hub-empty-reset').addEventListener('click',()=>form.reset());

@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { portfolioHtml, publicPages, notebookFeed, sitemap } from "../server/portfolio-html";
 
-import { editorialPaths } from "../server/editorial-html";
+import { editorialIndexPaths, editorialPaths } from "../server/editorial-html";
 
 const output="dist/public";
 const template=await readFile(join(output,"index.html"),"utf8");
@@ -12,7 +12,7 @@ for (const page of publicPages) {
   await mkdir(dirname(file),{recursive:true});
   await writeFile(file,portfolioHtml(template,page.path)!);
 }
-for (const route of editorialPaths) {
+for (const route of [...editorialPaths,...editorialIndexPaths]) {
   const file=join(output,"editorial-render",route.split("/").at(-1)! + ".html");
   await mkdir(dirname(file),{recursive:true});
   await writeFile(file,portfolioHtml(template,route)!);
