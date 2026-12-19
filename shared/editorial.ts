@@ -631,5 +631,287 @@ export const editorial: Editorial[] = [
     "topic": "Platforms & delivery",
     "terms": "reopen repeated contact resolution quality speed support SLA",
     "shortAnswer": "A fast initial reply can hide unresolved work. Tracking cases reopened for the same issue helps reveal whether faster responses came at the cost of durable resolution."
+  },
+  {
+    "title": "What counts as evidence a release is ready?",
+    "kind": "article",
+    "body": [
+      "A release is ready when the people taking it live can show which outcomes they tested, what could still fail, and who will act if it does. A checklist with green marks is not evidence if nobody can tell which build or customer path the marks cover.",
+      "### Ask for evidence tied to the change",
+      "Put the release identifier beside a small set of customer journeys, including one failure case. For an illustrative service portal release, show that a valid request reaches the right queue, a missing prerequisite produces a clear next action, and an existing request created before the release remains accessible. Record the test environment, timestamp and any important differences from production. Separate what passed from what was not tested.",
+      "### Make the rollback decision testable",
+      "A rollback is not always the reverse of deployment. If the new version wrote records that the old version cannot read, a binary rollback could make customer work harder to recover. Rehearse the recovery path on representative test data. Name the owner who can pause, revert or roll forward and document which evidence triggers that decision. [Microsoft’s safe deployment guidance](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments) describes progressive exposure and health checks as ways to reduce deployment risk.",
+      "### Give support enough to act on day one",
+      "Leave a one-page operating note with the affected customers, expected differences, first diagnostic checks, who owns a defect and where to record an exception. Confirm support received the note and can find the current build. At go/no-go, ask the accountable approver to review the unresolved risks in plain language. A known minor issue can have an owner and a fallback; missing evidence for a critical customer path is a different decision."
+    ],
+    "path": "/blog/what-counts-as-release-readiness",
+    "description": "Build a go/no-go record that connects user outcomes, migration safety and operating ownership.",
+    "searchTitle": "What counts as evidence a release is ready? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Write a release stop rule",
+        "href": "/blog/how-to-write-a-release-stop-rule"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "go no go readiness evidence release regression smoke cutover decision acceptance checklist"
+  },
+  {
+    "title": "Why a help-desk response SLA can look good while users wait",
+    "kind": "article",
+    "body": [
+      "Ask for the clock the customer actually cares about. A managed help desk can reply within its agreement while a user remains blocked all afternoon. First response is useful, but it does not replace a metric for usable service.",
+      "### Separate the four timestamps",
+      "Track the first meaningful acknowledgement, a usable workaround if one exists, restoration of the affected workflow and final resolution. An illustrative remote-access incident starts at 09:10, receives a staffed acknowledgement at 09:16, and receives an approved temporary access path at 10:00. The normal service resumes at 12:40 and the underlying fault is permanently corrected later. These are different events even if one ticket contains them all.",
+      "### State when the clock starts and stops",
+      "Write the incident severity, service hours, eligible exclusions and who accepts a pause. Decide whether a workaround counts as restoration for this service: a replacement laptop that lets a person work may qualify; a temporary workaround that excludes core duties may not. A support contract can set its own definitions; [Google SRE’s guidance on service-level objectives](https://sre.google/workbook/implementing-slos/) is useful for choosing indicators that reflect what users experience.",
+      "### Review exceptions, not just averages",
+      "Separate high-severity issues, and read a few cases with the longest customer impact. Check whether an escalation happened after targets were breached or whether a pause was logged while the customer still reasonably expected action. For the next review, ask the provider to show one sample ticket with timestamps and calculate both first-response and restoration time from the same events."
+    ],
+    "path": "/blog/help-desk-sla-response-vs-restore",
+    "description": "Separate acknowledgement, workaround, restoration and final resolution when evaluating managed IT support.",
+    "searchTitle": "Why a help-desk response SLA can look good while users wait | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Decide what counts as restored",
+        "href": "/blog/what-counts-as-service-restored"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "helpdesk sla restore fix acknowledge acknowledgement severity time contract operations"
+  },
+  {
+    "title": "How should an enterprise rollout move from one cohort to the next?",
+    "kind": "article",
+    "body": [
+      "Expand a rollout only when the current cohort gives enough evidence for the next one. A small group of volunteers is a useful starting point, but it can miss the role, geography, integration or operating hours most likely to cause trouble.",
+      "### Choose cohorts that test the real differences",
+      "List what changes outcomes: roles, integrations, regions, traffic patterns and local support coverage. In an illustrative portal launch, the initial group has standard orders and close support. A second group adds delegated approvals and a separate identity provider. Only then add locations where service teams work different hours. Book the support owner in advance instead of assuming each location handles exceptions the same way.",
+      "### Watch the exposed group and a comparison",
+      "Check business completion, customer-visible errors and support demand, not only the deployment dashboard. Compare the changed group with a comparable group still on the old version, accounting for obvious differences such as workflow mix. [Google’s SRE Workbook on canarying releases](https://sre.google/workbook/canarying-releases/) and [Microsoft’s safe deployment guidance](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments) describe using limited exposure and health signals to decide whether to continue.",
+      "### Make the gate boring and explicit",
+      "Name who can pause, what signal they watch and how much observation is needed before the next wave. If the signal is too sparse to interpret, hold rather than treating no alerts as success. Prepare notices and the support rota for each cohort. At the next planning meeting, choose the highest-risk variation that the first wave misses, and schedule a named owner to test it before expansion."
+    ],
+    "path": "/blog/how-to-design-rollout-cohorts",
+    "description": "Choose representative pilot cohorts, comparison signals and expansion gates for a safer enterprise change.",
+    "searchTitle": "How should an enterprise rollout move from one cohort to the next? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Select a representative rollout cohort",
+        "href": "/blog/what-makes-a-good-rollout-cohort"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "progressive deployment rollout cohorts waves canary expansion ring organizational change stakeholders"
+  },
+  {
+    "title": "What makes a release stop rule usable?",
+    "kind": "answer",
+    "description": "Turn a vague quality warning into a trigger, owner and next action.",
+    "body": [
+      "**My answer:** Name a measurable trigger, how long it must persist, who can act, and what they do next. Also define what happens when the signal is missing or unclear.",
+      "### Write the rule in the change ticket",
+      "For an illustrative portal rollout: stop adding users if submission failures exceed the agreed threshold for the agreed window and ask the duty owner to check the rollout against an unexposed group. Make sure the owner can stop exposure without waiting for the next meeting. See [Microsoft’s guidance on safe deployment](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments)."
+    ],
+    "path": "/blog/how-to-write-a-release-stop-rule",
+    "searchTitle": "What makes a release stop rule usable? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Build a release readiness record",
+        "href": "/blog/what-counts-as-release-readiness"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "rollout halt rollback threshold monitoring go no go",
+    "shortAnswer": "Name a measurable trigger, how long it must persist, who can act, and what they do next. Also define what happens when the signal is missing or unclear."
+  },
+  {
+    "title": "When can a help desk mark service as restored?",
+    "kind": "answer",
+    "description": "Distinguish a working customer journey from a closed ticket or successful infrastructure check.",
+    "body": [
+      "**My answer:** Mark service restored when the affected users can perform the agreed critical work again, or when an explicitly accepted workaround restores that ability. Closing a ticket on its own is not proof.",
+      "### Verify the journey from the user side",
+      "If remote access is the issue, check an affected user’s sign-in and ability to reach the required service. If an alternate route only works for some users, document the remaining impact. Record stabilization separately from the later permanent fix so the clock means the same thing across cases."
+    ],
+    "path": "/blog/what-counts-as-service-restored",
+    "searchTitle": "When can a help desk mark service as restored? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Separate response, restoration and resolution",
+        "href": "/blog/help-desk-sla-response-vs-restore"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "restore usable service validation benchmark supported workaround",
+    "shortAnswer": "Mark service restored when the affected users can perform the agreed critical work again, or when an explicitly accepted workaround restores that ability. Closing a ticket on its own is not proof."
+  },
+  {
+    "title": "What makes a good pilot rollout cohort?",
+    "kind": "answer",
+    "description": "Select participants who represent key operational differences instead of only easiest users.",
+    "body": [
+      "**My answer:** A good pilot covers the workflows and dependencies the next group will actually use, while remaining small enough for support to observe and help. Convenience alone is not a sampling plan.",
+      "### Add one hard case intentionally",
+      "Include one team whose approval rules, device mix or identity setup differs from the main group. Agree on a comparison and reliable support coverage before inviting them. See [Google’s canarying guidance](https://sre.google/workbook/canarying-releases/) for the engineering logic of limited exposure and comparison."
+    ],
+    "path": "/blog/what-makes-a-good-rollout-cohort",
+    "searchTitle": "What makes a good pilot rollout cohort? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Design rollout expansion gates",
+        "href": "/blog/how-to-design-rollout-cohorts"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "pilots rings cohorts representative users integration geography",
+    "shortAnswer": "A good pilot covers the workflows and dependencies the next group will actually use, while remaining small enough for support to observe and help. Convenience alone is not a sampling plan."
+  },
+  {
+    "title": "What belongs in a release evidence pack?",
+    "kind": "answer",
+    "description": "A minimum approval record that lets someone trace a go-live decision later.",
+    "body": [
+      "**My answer:** Include the release identifier, user journeys tested, evidence links, known exceptions, recovery plan and a named decision owner. Distinguish what was run from what was waived or remains unknown.",
+      "### Make the result traceable",
+      "Link a test run to the exact artifact and environment, not a screenshot from a different build. If a migration was tested on a small sample, say so. Give each accepted risk an owner and review point; [Microsoft’s Operational Excellence checklist](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/checklist) provides broader readiness categories."
+    ],
+    "path": "/blog/what-belongs-in-release-evidence",
+    "searchTitle": "What belongs in a release evidence pack? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Choose go/no-go evidence",
+        "href": "/blog/what-counts-as-release-readiness"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "release package checks approvals regression evidence artifact build",
+    "shortAnswer": "Include the release identifier, user journeys tested, evidence links, known exceptions, recovery plan and a named decision owner. Distinguish what was run from what was waived or remains unknown."
+  },
+  {
+    "title": "When should a team turn off a feature instead of rolling back?",
+    "kind": "answer",
+    "description": "Choose the smaller reversible action only if it really stops the affected behavior.",
+    "body": [
+      "**My answer:** Disable the feature if the switch reliably stops the new path and leaves data and dependencies in a usable state. Roll back or roll forward if the risky change is outside that switch.",
+      "### Check which effects already happened",
+      "Illustrative example: turning off a new approval form may stop fresh submissions without removing records already written. Check whether background jobs still process those records. A disabled feature is not the same as a recovered workflow. See [Microsoft’s guidance on safe deployments](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments)."
+    ],
+    "path": "/blog/when-to-disable-feature-vs-rollback",
+    "searchTitle": "When should a team turn off a feature instead of rolling back? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Plan recovery before go-live",
+        "href": "/blog/what-counts-as-release-readiness"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "feature flag disable kill switch deployment rollback recovery",
+    "shortAnswer": "Disable the feature if the switch reliably stops the new path and leaves data and dependencies in a usable state. Roll back or roll forward if the risky change is outside that switch."
+  },
+  {
+    "title": "What starts the clock on a help-desk incident?",
+    "kind": "answer",
+    "description": "How to avoid comparing time to restore across inconsistent start events.",
+    "body": [
+      "**My answer:** Use the start event defined for the measure, such as first reliable detection or first valid customer report, and use it consistently. Record detection, customer report and ticket creation separately when they differ.",
+      "### Keep late discovery visible",
+      "Illustrative example: a customer is blocked at 09:00, monitoring detects a fault at 09:08 and a ticket is created at 09:20. Calculating all restoration times from ticket creation hides the delay before the ticket. Separate contract timing from the operational measure when they have different start rules."
+    ],
+    "path": "/blog/what-starts-the-incident-clock",
+    "searchTitle": "What starts the clock on a help-desk incident? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Compare response and restoration clocks",
+        "href": "/blog/help-desk-sla-response-vs-restore"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "incident clock start monitoring detection customer ticket timestamps metrics",
+    "shortAnswer": "Use the start event defined for the measure, such as first reliable detection or first valid customer report, and use it consistently. Record detection, customer report and ticket creation separately when they differ."
+  },
+  {
+    "title": "What should an active incident handoff include?",
+    "kind": "answer",
+    "description": "Give the next on-call owner enough information to continue without rerunning work.",
+    "body": [
+      "**My answer:** Pass the current impact, latest verified state, mitigation already attempted, next decision and named owner. Record when the receiving person accepted the handoff.",
+      "### Give them a usable timeline",
+      "Include evidence links, what not to repeat, customer communication status and the time of the next update. Make it clear who leads until ownership is accepted. [Google’s incident-response guidance](https://sre.google/workbook/incident-response/) distinguishes coordination, communication and operational roles during an incident."
+    ],
+    "path": "/blog/how-to-handoff-an-active-incident",
+    "searchTitle": "What should an active incident handoff include? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Measure impact while recovery is underway",
+        "href": "/blog/help-desk-sla-response-vs-restore"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "on-call shift handover incident owner mitigation communications impact",
+    "shortAnswer": "Pass the current impact, latest verified state, mitigation already attempted, next decision and named owner. Record when the receiving person accepted the handoff."
+  },
+  {
+    "title": "Why can average response time hide help-desk problems?",
+    "kind": "answer",
+    "description": "Use a distribution and sample size to expose the queue’s longest waits.",
+    "body": [
+      "**My answer:** The average blends quick replies with long waits and can hide a small group that is consistently underserved. Look at a high percentile or distribution alongside the number and type of cases.",
+      "### Show the sample size",
+      "If one queue had only 12 cases, show the counts and a few tail examples instead of drawing a firm conclusion from a single percentile. Separate urgent cases from routine requests. [OpenTelemetry’s metrics guidance](https://opentelemetry.io/docs/concepts/signals/metrics/) describes metrics and aggregation; case classification is an operational decision."
+    ],
+    "path": "/blog/why-not-use-an-average-for-response-time",
+    "searchTitle": "Why can average response time hide help-desk problems? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read response and restore metrics together",
+        "href": "/blog/help-desk-sla-response-vs-restore"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "p95 tail latency service desk slow cases histogram percentile latency",
+    "shortAnswer": "The average blends quick replies with long waits and can hide a small group that is consistently underserved. Look at a high percentile or distribution alongside the number and type of cases."
+  },
+  {
+    "title": "Can a rollout advance when the first cohort shows no errors?",
+    "kind": "answer",
+    "description": "Why no alerts are not enough if few participants exercised the changed workflow.",
+    "body": [
+      "**My answer:** Only if enough users actually exercised the important paths and your monitoring could have caught failures. No errors from very little use is not strong evidence.",
+      "### Check the denominator and monitoring",
+      "Illustrative example: fifty people have access but only two attempted the changed form. Delay expansion until you see a representative set of completions, or run supervised checks for critical journeys. See [Google’s canarying guidance](https://sre.google/workbook/canarying-releases/)."
+    ],
+    "path": "/blog/when-to-pause-a-cohort-with-no-errors",
+    "searchTitle": "Can a rollout advance when the first cohort shows no errors? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Set a gate for cohort expansion",
+        "href": "/blog/how-to-design-rollout-cohorts"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "canary zero errors sparse sample rollout hold confidence telemetry",
+    "shortAnswer": "Only if enough users actually exercised the important paths and your monitoring could have caught failures. No errors from very little use is not strong evidence."
+  },
+  {
+    "title": "What should users hear before their rollout wave?",
+    "kind": "answer",
+    "description": "A clear pre-rollout message that helps people prepare and get help if changed work is blocked.",
+    "body": [
+      "**My answer:** Tell the affected group what changes, when it changes, what they need to do and where to get help. State what stays the same if that prevents confusion.",
+      "### Use a task instead of a feature list",
+      "An illustrative message says: “On Tuesday your team starts submitting replacements in the new portal. Drafts already in the old queue stay there. Sign in once before your shift, and contact the service desk if your team or device list is missing.” Confirm the support desk has the same instructions."
+    ],
+    "path": "/blog/what-to-tell-users-before-a-rollout",
+    "searchTitle": "What should users hear before their rollout wave? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Prepare support and communications for each wave",
+        "href": "/blog/how-to-design-rollout-cohorts"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "change communication cohort notice first login help support training",
+    "shortAnswer": "Tell the affected group what changes, when it changes, what they need to do and where to get help. State what stays the same if that prevents confusion."
   }
 ];
