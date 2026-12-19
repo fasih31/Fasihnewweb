@@ -2,6 +2,7 @@
 export type Editorial = {
   title: string; kind: "article" | "answer"; path: string; description: string; searchTitle: string;
   body: string[]; links: { text: string; href: string }[];
+  topic?: string; terms?: string; shortAnswer?: string;
 };
 export const editorial: Editorial[] = [
   {
@@ -266,5 +267,369 @@ export const editorial: Editorial[] = [
         "href": "https://www.nist.gov/itl/ai-risk-management-framework"
       }
     ]
+  },
+  {
+    "title": "Which quote did the customer actually accept?",
+    "kind": "article",
+    "body": [
+      "Store the version the customer accepted, not a link to whatever quote happens to be current. Without a version boundary, a sales edit can quietly change the configuration, price or service terms that fulfillment thinks it should deliver.",
+      "### Separate the proposal from the accepted commitment",
+      "Each revision needs its own identifier and a record of the commercial terms that changed. In an illustrative device order, revision 2 includes an on-site support tier, but revision 3 changes it to remote support. Both records can exist; only the accepted one should create the fulfillment instruction. Capture the accepting party, time and approved revision, and keep any expiration rule visible before acceptance.",
+      "### Handle a substitution as a decision",
+      "Suppose stock is short after rev 2 is accepted. Do not replace the configured model inside the accepted snapshot. Record the proposed substitute, check whether it meets the agreed requirements and route changes to the person who can approve them. Keep the original order reference while tracking the amendment separately. For an industry example of product-order structures rather than a universal operating rule, see the [TM Forum Product Ordering Management API](https://www.tmforum.org/open-digital-architecture/open-apis/product-ordering-management-api-TMF622/v5.0).",
+      "### Test the race before launching",
+      "Open the same quote in two sessions. Revise the quote in the first and try accepting the previous version in the second. The intended result is explicit: accept the displayed version if still valid, or explain why it must be refreshed. Then retry acceptance for the same version. Check that only one order was created and that the downstream team can see exactly what was agreed."
+    ],
+    "path": "/blog/quote-versions-in-enterprise-ordering",
+    "description": "A product design for preserving quote versions, approving substitutions and handing accepted terms to fulfillment.",
+    "searchTitle": "Which quote did the customer actually accept? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Where lead-to-order meets delivery",
+        "href": "/blog/lead-to-order-vs-order-to-delivery"
+      },
+      {
+        "text": "When an edit becomes a change order",
+        "href": "/blog/when-to-use-a-change-order"
+      }
+    ],
+    "topic": "Telecom & devices",
+    "terms": "quote version acceptance SKU substitution commercial baseline reprice"
+  },
+  {
+    "title": "When is a delivered device actually ready?",
+    "kind": "article",
+    "body": [
+      "Do not measure a device program by boxes delivered alone. In a managed rollout the relevant question is whether the named employee can use the service they were promised, including the access and policies needed for their job.",
+      "### Publish a short readiness checklist",
+      "Treat delivery, enrollment, policy application and assignment as distinct signals. A reasonable checklist for an illustrative rollout is: serial matches the accepted order; device is assigned to the right user; the required management profile is applied; the user has the access needed for initial sign-in; support can see the asset. These gates vary by workload. [Microsoft’s Windows Autopilot overview](https://learn.microsoft.com/en-us/autopilot/overview) describes one approach to device setup and preconfiguration; it does not decide your business readiness standard.",
+      "### Give each exception an owner",
+      "Consider a laptop that is delivered and enrolled but cannot reach the VPN. Show the last confirmed state and assign the access issue to the team that can fix it. Avoid resetting the entire device journey just because one dependency failed. Make a blocked gate clear to the employee and separate device availability from availability of a particular application.",
+      "### Report usable delivery alongside dispatch",
+      "Record how long it takes to move from confirmed delivery to readiness, and count units stuck at each gate. For a small pilot, inspect the longest delays as well as the median. Before expanding, run one clean handoff and one failed access handoff with support and verify their queues match what the employee was told."
+    ],
+    "path": "/blog/readiness-gates-for-device-activation",
+    "description": "How to structure device readiness gates, own exceptions and report what users can use.",
+    "searchTitle": "When is a delivered device actually ready? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "The full device lifecycle",
+        "href": "/blog/device-as-a-service-lifecycle"
+      },
+      {
+        "text": "A useful readiness signal",
+        "href": "/blog/what-proves-device-readiness"
+      }
+    ],
+    "topic": "Telecom & devices",
+    "terms": "activation equipment provisioning enrollment readiness adoption telemetry"
+  },
+  {
+    "title": "How to recover a workflow that only half finished",
+    "kind": "article",
+    "body": [
+      "An interrupted workflow may leave behind real commitments. Decide which actions can be completed, which can be offset and which require human review. Simply rerunning or restoring everything can undo legitimate work that happened in the meantime.",
+      "### Record effects, not just step names",
+      "In an illustrative device replacement flow, inventory was reserved and the support case was moved forward, but the courier rejected the pickup request. Record the reservation ID, case state and carrier failure. Verify before proceeding: if the carrier already assigned a pickup, continue from the known state instead of guessing based on the workflow pointer.",
+      "### Design compensation as a separate operation",
+      "Releasing the reservation may be the correct response if pickup can’t be booked, but check that another operator hasn’t reallocated it meanwhile. Some actions can’t be reversed cleanly: a customer notification can be followed by a correction, but it cannot be unsent. [Microsoft’s Compensating Transaction pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) recommends planning compensation for work across systems rather than assuming the entire process can be rolled back like one database transaction.",
+      "### Test recovery when recovery itself fails",
+      "Try an already-completed booking, a denied reservation release and an unavailable dependency. Verify the workflow records what is known, can retry a safe compensation without duplicating effects, and gives operators a specific next action after escalation. Before launch, assign real owners to the operations that cannot repair themselves."
+    ],
+    "path": "/blog/recovering-partial-workflow-changes",
+    "description": "A decision guide for continuing, compensating or escalating partial workflow changes.",
+    "searchTitle": "How to recover a workflow that only half finished | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Verify an uncertain outcome before a retry",
+        "href": "/blog/ai-workflow-outcome-verification"
+      },
+      {
+        "text": "What a compensating action can do",
+        "href": "/blog/what-is-workflow-compensation"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "compensate recover partial failure rollback reversal operation remediate"
+  },
+  {
+    "title": "Which metric shows whether AI support helped?",
+    "kind": "article",
+    "body": [
+      "Start with whether people got their problem solved, not whether the assistant kept them out of a human queue. A bot can contain a conversation because the user left, because the issue was resolved, or because escalation was too hard. Those are different reporting outcomes.",
+      "### Define the unit and the confirmation",
+      "Pick a case type and a measurement window. For an illustrative service desk pilot, success might mean a password reset that the customer confirms, or a documented fix with a successful sign-in signal where that signal is available and appropriate. Count unresolved exits separately. Use only evidence your team can actually see, and describe any cases you cannot confidently classify.",
+      "### Pair speed with rework",
+      "Measure time to first useful action, then pair it with repeat contact or reopening for the same issue, and sample for incorrect answers. Compare the current process with the pilot on the same categories and include time the receiving human spent correcting the bot’s record. Use measures the support owner can connect to a decision. [Google’s SRE guidance on service-level objectives](https://sre.google/sre-book/service-level-objectives/) offers a useful distinction between the metric you measure and the target you set.",
+      "### Decide what the dashboard should trigger",
+      "If first response gets faster while reopenings rise, inspect a sample by issue type before scaling. If the bot delays escalations that should have been immediate, change routing and retest that slice independently. Agree on a weekly review owner and a stop rule for harmful cases before the assistant starts influencing live routing."
+    ],
+    "path": "/blog/measuring-ai-support-outcomes",
+    "description": "A measurement plan that separates bot containment from resolved work and repeat contacts.",
+    "searchTitle": "Which metric shows whether AI support helped? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "What a handoff should contain",
+        "href": "/blog/ai-to-human-handoff-customer-support"
+      },
+      {
+        "text": "Read the containment rate correctly",
+        "href": "/blog/is-ai-support-containment-resolution"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "service desk measurement containment reopened repeat contact resolution handle time"
+  },
+  {
+    "title": "When should an order edit become a change order?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Use a tracked amendment when an edit changes something the buyer agreed to, such as the model, quantity, price or service obligation. Keep clerical corrections traceable without treating them as new commercial commitments.",
+      "### Check which promises change",
+      "Illustrative case: correcting a contact’s spelling need not reopen the price. Replacing an approved model with a different warranty does. Compare the proposed revision with the accepted snapshot, notify the appropriate owner and require the agreed approval before releasing the amended instruction."
+    ],
+    "path": "/blog/when-to-use-a-change-order",
+    "description": "A boundary between housekeeping edits and changes that affect accepted commercial terms.",
+    "searchTitle": "When should an order edit become a change order? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Design quote versions for enterprise orders",
+        "href": "/blog/quote-versions-in-enterprise-ordering"
+      }
+    ],
+    "topic": "Telecom & devices",
+    "terms": "order amendment quote accepted change scope",
+    "shortAnswer": "Use a tracked amendment when an edit changes something the buyer agreed to, such as the model, quantity, price or service obligation. Keep clerical corrections traceable without treating them as new commercial commitments."
+  },
+  {
+    "title": "What’s the simplest evidence a managed device is ready?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** A useful minimum is that the device is linked to the intended user, has its required controls and can be used for the job it was issued for. An arrival scan alone does not show that.",
+      "### Test a role-specific task",
+      "For an illustrative field worker, check that the device enrolled under the expected identity and opens the approved field application. A receipt says where the box is; enrollment records and a tested role-specific task say more about readiness. [Microsoft Windows Autopilot overview](https://learn.microsoft.com/en-us/autopilot/overview) describes one Windows provisioning approach."
+    ],
+    "path": "/blog/what-proves-device-readiness",
+    "description": "How to choose a practical readiness signal beyond arrival or warehouse dispatch.",
+    "searchTitle": "What’s the simplest evidence a managed device is ready? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Readiness gates for managed devices",
+        "href": "/blog/readiness-gates-for-device-activation"
+      }
+    ],
+    "topic": "Telecom & devices",
+    "terms": "proof readiness enrollment serial device ready employee access",
+    "shortAnswer": "A useful minimum is that the device is linked to the intended user, has its required controls and can be used for the job it was issued for. An arrival scan alone does not show that."
+  },
+  {
+    "title": "What is a compensating action in a workflow?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** It is a new action that offsets the effect of a completed step, such as releasing a reservation that is no longer needed. It is not necessarily a return to the exact prior state.",
+      "### Check before reversing",
+      "If fulfillment reserved a device but booking failed, confirm whether the reservation is still active and reached no shipment before releasing it. If the customer already received a notice, send a correction instead of pretending the first message never happened. See [Microsoft’s Compensating Transaction pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)."
+    ],
+    "path": "/blog/what-is-workflow-compensation",
+    "description": "The difference between compensating for a real side effect and assuming an entire workflow can roll back.",
+    "searchTitle": "What is a compensating action in a workflow? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Recover a partially completed workflow",
+        "href": "/blog/recovering-partial-workflow-changes"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "compensating transaction undo workflow reservation refund rollback",
+    "shortAnswer": "It is a new action that offsets the effect of a completed step, such as releasing a reservation that is no longer needed. It is not necessarily a return to the exact prior state."
+  },
+  {
+    "title": "Is AI support containment the same as resolution?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** No. Containment usually describes whether a conversation stayed outside a human queue under your measurement rules. Resolution asks whether the actual issue was fixed.",
+      "### Spot-check contained cases",
+      "Separate confirmed resolutions from unanswered exits and cases that reopen. For example, leaving a chat after an irrelevant reply should not count as a verified fix. Use a defined follow-up window and describe gaps where neither customer confirmation nor system evidence is available."
+    ],
+    "path": "/blog/is-ai-support-containment-resolution",
+    "description": "How to distinguish issues solved by automation from conversations that never reached a human.",
+    "searchTitle": "Is AI support containment the same as resolution? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Measure outcomes in AI support",
+        "href": "/blog/measuring-ai-support-outcomes"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "deflection containment resolution support escalations reopen",
+    "shortAnswer": "No. Containment usually describes whether a conversation stayed outside a human queue under your measurement rules. Resolution asks whether the actual issue was fixed."
+  },
+  {
+    "title": "Is a trace ID the same as a business operation ID?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** No. A trace ID identifies a technical trace. A business operation ID identifies the action the customer or operator is tracking, which may span multiple technical attempts or traces.",
+      "### Keep both, with different lifetimes",
+      "Use a stable replacement-request ID across retries and link it to separate attempt traces. Support can look up the replacement; engineers can diagnose individual calls. [OpenTelemetry’s trace model](https://opentelemetry.io/docs/concepts/signals/traces/) describes traces and spans, not how your business should identify an order or request."
+    ],
+    "path": "/blog/operation-id-vs-trace-id",
+    "description": "When an operation reference and a telemetry trace serve different jobs.",
+    "searchTitle": "Is a trace ID the same as a business operation ID? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Recover a partially completed workflow",
+        "href": "/blog/recovering-partial-workflow-changes"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "trace correlation business operation ID observability telemetry spans",
+    "shortAnswer": "No. A trace ID identifies a technical trace. A business operation ID identifies the action the customer or operator is tracking, which may span multiple technical attempts or traces."
+  },
+  {
+    "title": "When should a human approval expire?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Require fresh approval if an agreed time limit passes or the material details of the action change. Approval of one amount or recipient is not approval of a different one.",
+      "### Bind approval to what was seen",
+      "Illustrative refund: approved amount 75, invoice A-11, customer C-22. If the workflow proposes 95 or changes the recipient, block execution and show what changed. Use [NIST’s AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) for broader governance framing; time limits and material-change rules are your policy decisions."
+    ],
+    "path": "/blog/when-human-approval-expires",
+    "description": "Rules for treating approval as specific to the action reviewed, not a permanent permission.",
+    "searchTitle": "When should a human approval expire? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "When a business agent should ask for approval",
+        "href": "/blog/when-should-ai-agents-ask-for-approval"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "approval expiration material change scope stale permission refund",
+    "shortAnswer": "Require fresh approval if an agreed time limit passes or the material details of the action change. Approval of one amount or recipient is not approval of a different one."
+  },
+  {
+    "title": "Does retrying an API make the action idempotent?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** No. Retrying means making another attempt. Idempotency concerns whether repeating the same request has the intended effect of doing it once. Verify what your endpoint actually guarantees.",
+      "### Rehearse a lost response",
+      "Try repeating a request after a sandbox task completes but loses its reply. Inspect the resulting record, not just the HTTP code. The [HTTP Semantics standard on idempotent methods](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods) defines method semantics; an application’s idempotency keys, expiry window and replay behavior are separate contract details."
+    ],
+    "path": "/blog/workflow-retry-vs-idempotency",
+    "description": "Why a retry policy and a guarantee about repeated business effects are separate.",
+    "searchTitle": "Does retrying an API make the action idempotent? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Verify an uncertain AI workflow outcome",
+        "href": "/blog/ai-workflow-outcome-verification"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "retry idempotency POST duplicate request repeated safe replay",
+    "shortAnswer": "No. Retrying means making another attempt. Idempotency concerns whether repeating the same request has the intended effect of doing it once. Verify what your endpoint actually guarantees."
+  },
+  {
+    "title": "When should an API use If-Match?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Use it when an update must only apply to the version the caller reviewed. The API can refuse the change if the version no longer matches instead of overwriting a newer record.",
+      "### Make the conflict visible",
+      "If two sales staff update the same quote, show the second editor what changed and let them reconcile it rather than repeating their edit over the new version. [HTTP Semantics: If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match) defines the conditional header; it does not define your quote approval policy."
+    ],
+    "path": "/blog/when-api-needs-if-match",
+    "description": "How conditional updates protect someone from overwriting a version they did not review.",
+    "searchTitle": "When should an API use If-Match? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Keep accepted quote versions distinct",
+        "href": "/blog/quote-versions-in-enterprise-ordering"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "if match etag optimistic concurrency precondition lost update version",
+    "shortAnswer": "Use it when an update must only apply to the version the caller reviewed. The API can refuse the change if the version no longer matches instead of overwriting a newer record."
+  },
+  {
+    "title": "What should a pending status tell the customer?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Say what was received, what is known, and what the customer can do next. Include a reference if useful. Do not promise a completion time you cannot support.",
+      "### Show progress without forcing another click",
+      "For example: “Request R-481 received. We’re checking device availability. Keep this reference if you need help.” Treat timeout or failure as separate states. [W3C guidance on status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) explains why important status changes should be available to assistive technology without moving focus."
+    ],
+    "path": "/blog/actionable-pending-status",
+    "description": "How to describe an asynchronous action without implying a successful outcome.",
+    "searchTitle": "What should a pending status tell the customer? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "What an accepted API request actually means",
+        "href": "/blog/api-accepted-vs-completed"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "pending status message progress reference ETA accessible update",
+    "shortAnswer": "Say what was received, what is known, and what the customer can do next. Include a reference if useful. Do not promise a completion time you cannot support."
+  },
+  {
+    "title": "Should a support handoff log the full conversation?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Not by default. Pass the facts needed to continue, the next decision, and an access-controlled link to the underlying case if more context is necessary.",
+      "### Separate summaries from raw evidence",
+      "For a lost-device case, include the case reference, confirmed device serial and recovery request. Keep payment details, passwords and tokens out. The [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) provides examples of sensitive values that should not be directly recorded in ordinary logs."
+    ],
+    "path": "/blog/what-to-log-at-handoff",
+    "description": "How to preserve useful context without duplicating sensitive data across tools.",
+    "searchTitle": "Should a support handoff log the full conversation? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Design an AI-to-human handoff",
+        "href": "/blog/ai-to-human-handoff-customer-support"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "handoff logging redaction transcript privacy minimal support context",
+    "shortAnswer": "Not by default. Pass the facts needed to continue, the next decision, and an access-controlled link to the underlying case if more context is necessary."
+  },
+  {
+    "title": "What’s a useful guardrail for AI ticket routing?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Define which cases must bypass automation, and make uncertain cases land in a real, staffed queue. A confidence score is not a replacement for a policy decision.",
+      "### Test an exception on purpose",
+      "In an illustrative pilot, always send suspected account takeover to the security queue and route contradictory case details to triage. Test a missed high-priority case as well as normal assignments. Use [NIST’s AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) as governance guidance, not as a claim that it mandates a particular queue or threshold."
+    ],
+    "path": "/blog/what-is-a-routing-guardrail",
+    "description": "A simple operating rule for uncertain or high-priority support cases.",
+    "searchTitle": "What’s a useful guardrail for AI ticket routing? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Choose an enterprise AI pilot",
+        "href": "/blog/choose-first-enterprise-ai-pilot"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "routing guardrail escalation safety service desk uncertain classifier queue",
+    "shortAnswer": "Define which cases must bypass automation, and make uncertain cases land in a real, staffed queue. A confidence score is not a replacement for a policy decision."
+  },
+  {
+    "title": "Why track reopened cases alongside support speed?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** A fast initial reply can hide unresolved work. Tracking cases reopened for the same issue helps reveal whether faster responses came at the cost of durable resolution.",
+      "### Define what counts as the same issue",
+      "Choose a time window and sample whether the reopened case is the same issue or a new request. Review by issue type before blending numbers; repeated device enrollment failures can be hidden by fast, clean responses elsewhere. Use results to change the runbook, not simply reassess the team’s speed."
+    ],
+    "path": "/blog/why-track-reopened-support-cases",
+    "description": "How to spot fast initial replies that leave an issue unresolved.",
+    "searchTitle": "Why track reopened cases alongside support speed? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Measure outcomes in AI support",
+        "href": "/blog/measuring-ai-support-outcomes"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "reopen repeated contact resolution quality speed support SLA",
+    "shortAnswer": "A fast initial reply can hide unresolved work. Tracking cases reopened for the same issue helps reveal whether faster responses came at the cost of durable resolution."
   }
 ];
