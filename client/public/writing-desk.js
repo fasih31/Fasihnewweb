@@ -43,6 +43,8 @@
   const answerGrid = document.querySelector('#hub-answer-results');
   const answerLane = document.querySelector('#hub-answer-lane');
   const articleTitle = document.querySelector('#hub-articles-title');
+  const libraryTitle = document.querySelector('#hub-library-title');
+  const searchAll = document.querySelector('#hub-search-all');
   const fallback = document.querySelector('#hub-grok');
   const promptBox = document.querySelector('#hub-grok-prompt');
   const promptStatus = document.querySelector('#hub-grok-status');
@@ -99,7 +101,12 @@
     if (answerLane) answerLane.hidden=!shown.some(entry=>entry.format==='answer');
     articleTitle.hidden=!(hasQuery && hasArticles);
     const hasAnyLocal=all.some(entry=>score(entry,input.value)>=0);
-    fallback.hidden=!(hasQuery && result.length===0 && !hasAnyLocal);
+    fallback.hidden=answersOnly || !(hasQuery && result.length===0 && !hasAnyLocal);
+    libraryTitle.textContent=hasQuery?'Search results':(answersOnly || format?.value==='answer'?'Browse answers':'Articles');
+    if (searchAll) {
+      searchAll.hidden=!(hasQuery && result.length===0);
+      searchAll.href=searchAll.hidden?'/blog':'/blog?q='+encodeURIComponent(input.value.trim());
+    }
     empty.hidden=result.length!==0;
     promptBox.hidden=true;
     promptBox.value='';
