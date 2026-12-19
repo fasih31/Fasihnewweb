@@ -70,6 +70,70 @@
       "destination": "/editorial-render/answers"
     },
     {
+      "source": "/blog/quote-versions-in-enterprise-ordering",
+      "destination": "/editorial-render/quote-versions-in-enterprise-ordering"
+    },
+    {
+      "source": "/blog/readiness-gates-for-device-activation",
+      "destination": "/editorial-render/readiness-gates-for-device-activation"
+    },
+    {
+      "source": "/blog/recovering-partial-workflow-changes",
+      "destination": "/editorial-render/recovering-partial-workflow-changes"
+    },
+    {
+      "source": "/blog/measuring-ai-support-outcomes",
+      "destination": "/editorial-render/measuring-ai-support-outcomes"
+    },
+    {
+      "source": "/blog/when-to-use-a-change-order",
+      "destination": "/editorial-render/when-to-use-a-change-order"
+    },
+    {
+      "source": "/blog/what-proves-device-readiness",
+      "destination": "/editorial-render/what-proves-device-readiness"
+    },
+    {
+      "source": "/blog/what-is-workflow-compensation",
+      "destination": "/editorial-render/what-is-workflow-compensation"
+    },
+    {
+      "source": "/blog/is-ai-support-containment-resolution",
+      "destination": "/editorial-render/is-ai-support-containment-resolution"
+    },
+    {
+      "source": "/blog/operation-id-vs-trace-id",
+      "destination": "/editorial-render/operation-id-vs-trace-id"
+    },
+    {
+      "source": "/blog/when-human-approval-expires",
+      "destination": "/editorial-render/when-human-approval-expires"
+    },
+    {
+      "source": "/blog/workflow-retry-vs-idempotency",
+      "destination": "/editorial-render/workflow-retry-vs-idempotency"
+    },
+    {
+      "source": "/blog/when-api-needs-if-match",
+      "destination": "/editorial-render/when-api-needs-if-match"
+    },
+    {
+      "source": "/blog/actionable-pending-status",
+      "destination": "/editorial-render/actionable-pending-status"
+    },
+    {
+      "source": "/blog/what-to-log-at-handoff",
+      "destination": "/editorial-render/what-to-log-at-handoff"
+    },
+    {
+      "source": "/blog/what-is-a-routing-guardrail",
+      "destination": "/editorial-render/what-is-a-routing-guardrail"
+    },
+    {
+      "source": "/blog/why-track-reopened-support-cases",
+      "destination": "/editorial-render/why-track-reopened-support-cases"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/app"
     }

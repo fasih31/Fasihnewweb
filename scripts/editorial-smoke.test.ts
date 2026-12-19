@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { editorialHtml, editorialPaths } from "../server/editorial-html";
@@ -6,9 +7,9 @@ import { sitemap } from "../server/portfolio-html";
 
 const shell = '<!doctype html><html lang="en"><head><title>Template</title></head><body><div id="root"></div><script type="module" crossorigin src="/assets/index.js"></script></body></html>';
 
-test("editorial hub links all 10 unique essays and answers plus archive", () => {
+test("editorial hub links every unique essay and answer plus archive", () => {
   const html = editorialHtml(shell, "/blog")!;
-  assert.equal(new Set(editorialPaths).size, 10);
+  assert.equal(new Set(editorialPaths).size, editorial.length);
   for (const path of editorialPaths) assert.ok(html.includes('href="' + path + '"'), path);
   assert.match(html, /href="\/blog\/linkedin"/);
   assert.match(html, /Quick answers/);
@@ -90,5 +91,16 @@ test("detail pages have unique jump sections while quick answers stay answer-fir
       assert.doesNotMatch(html, /aria-label="On this page"/);
       assert.ok(ids.length > 0, entry.path);
     }
+  }
+});
+
+test("every writing detail has an exact Vercel rewrite before the legacy blog catch-all", () => {
+  const {rewrites}=JSON.parse(readFileSync(new URL("../vercel.json",import.meta.url),"utf8"));
+  const fallback=rewrites.findIndex((rule: {source:string})=>rule.source==="/blog/:slug");
+  assert.ok(fallback >= 0);
+  for(const path of editorialPaths){
+    const match=rewrites.slice(0,fallback).filter((rule: {source:string})=>rule.source===path);
+    assert.equal(match.length,1,path);
+    assert.equal(match[0].destination,"/editorial-render/"+path.split("/").at(-1),path);
   }
 });

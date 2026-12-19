@@ -19,7 +19,7 @@ const aliases: Record<string,string> = {
   "device-as-a-service-vs-leasing":"DaaS leasing equipment rental subscription hardware",
 };
 const slug = (p: Editorial) => p.path.split("/").at(-1) || "";
-const topicFor = (p: Editorial) => Object.keys(topics).find(t => topics[t].includes(slug(p))) || "Other topics";
+const topicFor = (p: Editorial) => p.topic || Object.keys(topics).find(t => topics[t].includes(slug(p))) || "Other topics";
 const jump = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 18 18 6M8 6h10v10"/></svg>';
 const lens = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="5.75"/><path d="m15 15 4.5 4.5"/></svg>';
 const art = '<svg class="hub-art" aria-hidden="true" viewBox="0 0 310 190" fill="none"><circle cx="180" cy="95" r="75"/><circle cx="180" cy="95" r="53"/><circle cx="180" cy="95" r="31"/><path d="M33 95h255M180 8v174M126 43l108 104M126 147 234 43"/><rect x="173" y="88" width="14" height="14" rx="2" fill="currentColor"/><circle cx="180" cy="42" r="5" fill="#dec9ff"/><circle cx="233" cy="95" r="5" fill="#bdf5d5"/><circle cx="128" cy="147" r="4" fill="#fff0bb"/></svg>';
@@ -36,11 +36,12 @@ const plain=(text:string)=>text.replace(/\[[^\]]+\]\(https?:\/\/[^)]+\)/g,"").re
 function card(entry: Editorial, showAnswer: boolean) {
   const readMins = Math.max(1, Math.ceil(entry.body.join(" ").split(/\s+/).length / 220));
   const text = plain(entry.body.join(" "));
-  const answer=shortAnswers[slug(entry)] || plain(entry.body[0] || entry.description).replace(/^My answer:\s*/i,"");
-  return '<li class="hub-card" data-entry data-format="'+entry.kind+'" data-topic="'+esc(topicFor(entry))+'" data-aliases="'+esc(aliases[slug(entry)] || "")+'" data-terms="'+esc(text)+'"><article><div class="hub-meta"><span class="hub-chip">'+(entry.kind==="article"?"Article":"Quick answer")+'</span><span>'+esc(topicFor(entry))+'</span></div><h3><a href="'+esc(entry.path)+'">'+esc(entry.title)+'</a></h3><p>'+esc(showAnswer?answer:entry.description)+'</p><div class="hub-card-foot">'+readMins+' min read'+(showAnswer?'<a href="'+esc(entry.path)+'" aria-label="Read full answer: '+esc(entry.title)+'">Full answer '+jump+'</a>':jump)+'</div></article></li>';
+  const answer=entry.shortAnswer || shortAnswers[slug(entry)] || plain(entry.body[0] || entry.description).replace(/^My answer:\s*/i,"");
+  return '<li class="hub-card" data-entry data-format="'+entry.kind+'" data-topic="'+esc(topicFor(entry))+'" data-aliases="'+esc(entry.terms || aliases[slug(entry)] || "")+'" data-terms="'+esc(text)+'"><article><div class="hub-meta"><span class="hub-chip">'+(entry.kind==="article"?"Article":"Quick answer")+'</span><span>'+esc(topicFor(entry))+'</span></div><h3><a href="'+esc(entry.path)+'">'+esc(entry.title)+'</a></h3><p>'+esc(showAnswer?answer:entry.description)+'</p><div class="hub-card-foot">'+readMins+' min read'+(showAnswer?'<a href="'+esc(entry.path)+'" aria-label="Read full answer: '+esc(entry.title)+'">Full answer '+jump+'</a>':jump)+'</div></article></li>';
 }
 export function editorialHub(answersOnly = false) {
-  const entries=answersOnly?editorial.filter(p=>p.kind==="answer"):editorial;
+  // Show the latest additions first in the dedicated answer directory; keep article and feature order stable.
+  const entries=answersOnly?editorial.filter(p=>p.kind==="answer").sort((a,b)=>Number(Boolean(b.shortAnswer))-Number(Boolean(a.shortAnswer))):editorial;
   const featured = editorial.find(p=>p.kind==="article") || editorial[0];
   const all = [...new Set(entries.map(topicFor))].sort();
   return '<main id="main-content" class="writing-hub'+(answersOnly?' answer-library':'')+'">'+
