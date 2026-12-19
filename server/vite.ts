@@ -63,6 +63,9 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`,
       );
+      const writing = url.split("?")[0];
+      const editorialPage = writing === "/blog" || writing.startsWith("/blog/") ? portfolioHtml(template, writing) : undefined;
+      if (editorialPage) return res.type("html").send(editorialPage);
       const page = await vite.transformIndexHtml(url, template);
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
@@ -84,6 +87,8 @@ export function serveStatic(app: Express) {
   const template = fs.readFileSync(path.join(distPath, "index.html"), "utf8");
   app.get("/blog/:slug",async (req,res,next)=>{
     try {
+      const editorialPage=portfolioHtml(template,req.path);
+      if (editorialPage) return res.type("html").send(editorialPage);
       const article=await storage.getArticleBySlug(req.params.slug);
       const html=article && publishedArticleHtml(template,article);
       if(html) return res.type("html").send(html);
