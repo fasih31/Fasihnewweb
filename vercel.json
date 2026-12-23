@@ -66,6 +66,30 @@
       "destination": "/editorial-render/what-an-ai-audit-trail-should-record"
     },
     {
+      "source": "/blog/acceptance-tests-for-ai-support",
+      "destination": "/editorial-render/acceptance-tests-for-ai-support"
+    },
+    {
+      "source": "/blog/debugging-document-backed-ai-answers",
+      "destination": "/editorial-render/debugging-document-backed-ai-answers"
+    },
+    {
+      "source": "/blog/when-should-an-ai-eval-block-a-release",
+      "destination": "/editorial-render/when-should-an-ai-eval-block-a-release"
+    },
+    {
+      "source": "/blog/what-to-hold-out-in-an-ai-evaluation",
+      "destination": "/editorial-render/what-to-hold-out-in-an-ai-evaluation"
+    },
+    {
+      "source": "/blog/what-to-log-for-a-retrieval-failure",
+      "destination": "/editorial-render/what-to-log-for-a-retrieval-failure"
+    },
+    {
+      "source": "/blog/why-an-ai-citation-can-still-be-wrong",
+      "destination": "/editorial-render/why-an-ai-citation-can-still-be-wrong"
+    },
+    {
       "source": "/blog/answers",
       "destination": "/editorial-render/answers"
     },

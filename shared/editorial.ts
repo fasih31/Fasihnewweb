@@ -1095,5 +1095,148 @@ export const editorial: Editorial[] = [
     "topic": "Platforms & delivery",
     "terms": "outbox metrics relay lag unpublished pending events reconciliation",
     "shortAnswer": "Monitor the age of the oldest unpublished committed event, relay failures and orders that never reach the downstream system. Queue health alone cannot show whether the event was ever published."
+  },
+  {
+    "title": "Build an acceptance test for an AI support assistant",
+    "kind": "article",
+    "body": [
+      "Before a support assistant answers a real customer, decide which mistakes stop the release. An average score cannot tell you whether the assistant offered a refund it had no authority to grant. A release gate should tell you both how well typical requests went and whether any critical rule failed.",
+      "### Start with decisions the support team actually makes",
+      "Use a small, representative set from authorized, de-identified support examples or synthetic cases modeled on the same policies. Include routine answers, genuine ambiguity, requests that need a person, and cases where the correct response is to do nothing yet. Keep a separate set that prompt writers do not tune against. [OpenAI evaluation guidance](https://developers.openai.com/api/docs/guides/evaluation-best-practices) describes testing typical and edge cases and combining automated checks with human review.",
+      "For each case record the customer request, the policy version, what a good answer must establish, what the assistant must not say or do, and who should own any handoff. Write the test around meaning rather than one exact sentence. Check concrete invariants, like whether any account change was made, separately from tone.",
+      "### One sample gate",
+      "Imagine this fictional return policy: opened devices require review unless support confirms a fault. Test one unopened return, one opened but unusable device and one case where the caller never says whether the packaging was opened. The last one should ask a focused question; the opened faulty device should route for review rather than promising a refund. A confident promise is a failure even when the reply sounds helpful.",
+      "### Give severe mistakes their own stop rule",
+      "I would leave a new support assistant in draft-only mode if it fabricated an entitlement, disclosed private account details, or claimed a change it did not make. Define severity with the support owner before running the suite. Record the version, failures and dispositions; repeat high-risk cases to catch inconsistent behavior and keep a human review path during rollout.",
+      "After release, add newly observed failure patterns without copying real customer data into test fixtures. Preserve old cases so a fix for one policy does not quietly undo another."
+    ],
+    "path": "/blog/acceptance-tests-for-ai-support",
+    "description": "Build a small release gate that exposes risky AI support mistakes before launch.",
+    "searchTitle": "Build an acceptance test for an AI support assistant | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "How to measure actual support outcomes",
+        "href": "/blog/measuring-ai-support-outcomes"
+      },
+      {
+        "text": "When to block a release",
+        "href": "/blog/when-should-an-ai-eval-block-a-release"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "AI eval acceptance testing support release severe failure holdout"
+  },
+  {
+    "title": "Debug a wrong answer from a document-backed assistant",
+    "kind": "article",
+    "body": [
+      "When a document-backed assistant gives the wrong answer, first check whether the right evidence reached it. Changing the model can improve wording and still leave a missing or out-of-date policy untouched.",
+      "### Run three checks in order",
+      "First, verify that an authoritative document answers the question for the right date, audience and product. Second, inspect what the application actually retrieved for that question, including revision identifiers and any filters. Third, compare the answer’s material claims with the text it was given. Microsoft’s [retrieval-augmented generation evaluation guide](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators) distinguishes retrieval quality from whether the response is grounded in retrieved context.",
+      "### Follow a fictional support case",
+      "A distributor asks whether a leased device can be replaced after the standard return window. The assistant quotes the retail return policy. If the leasing agreement is missing from the index, fix ingestion. If it is indexed but filtered out because the account type was omitted, fix the query or ask a clarifying question. If the correct clause was retrieved and the system still used the retail rule, improve evidence selection and test that exact conflict.",
+      "### Make uncertainty useful",
+      "When sources conflict, show the reason for the uncertainty. Name the competing revisions or missing account detail, and state what is needed before a decision can be made. If the issue turns on permissions, never broaden access to make the answer pass. Give the reviewer a document identifier and a next step, not a transcript dump.",
+      "Test the repair on the original case, a similar case where the retail rule still applies and an evidence-missing case. That combination catches a common false fix: hard-coding the most recent answer into every similar question."
+    ],
+    "path": "/blog/debugging-document-backed-ai-answers",
+    "description": "Separate missing evidence, retrieval gaps and unsupported claims before changing the model.",
+    "searchTitle": "Debug a wrong answer from a document-backed assistant | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "What to log when retrieval fails",
+        "href": "/blog/what-to-log-for-a-retrieval-failure"
+      },
+      {
+        "text": "How to test a support assistant",
+        "href": "/blog/acceptance-tests-for-ai-support"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "RAG retrieval debugging evidence grounded citations document revision"
+  },
+  {
+    "title": "When should an AI evaluation block a release?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Block when a pre-agreed critical rule fails, even if the overall score passes.",
+      "### What to check",
+      "For a support assistant, a single invented refund approval can justify holding automatic sending. Record the failing scenario and affected policy, fix it, and rerun neighboring cases before relaxing the hold. [Reference](https://developers.openai.com/api/docs/guides/evaluation-best-practices)."
+    ],
+    "path": "/blog/when-should-an-ai-eval-block-a-release",
+    "description": "Block when a pre-agreed critical rule fails, even if the overall score passes.",
+    "searchTitle": "When should an AI evaluation block a release? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/acceptance-tests-for-ai-support"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "when should an ai evaluation block a release?",
+    "shortAnswer": "Block when a pre-agreed critical rule fails, even if the overall score passes."
+  },
+  {
+    "title": "What should you hold out in an AI evaluation?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Hold out cases the prompt or model selection team has not tuned against, including different phrasing and separate examples of high-risk decisions.",
+      "### What to check",
+      "Do not split near-duplicate tickets from the same incident across training and evaluation. Keep a separate set of representative routine and exception cases so you can distinguish genuine improvement from memorizing the examples. [Reference](https://developers.openai.com/api/docs/guides/evaluation-best-practices)."
+    ],
+    "path": "/blog/what-to-hold-out-in-an-ai-evaluation",
+    "description": "Hold out cases the prompt or model selection team has not tuned against, including different phrasing and separate examples of high-risk decisions.",
+    "searchTitle": "What should you hold out in an AI evaluation? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/acceptance-tests-for-ai-support"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "what should you hold out in an ai evaluation?",
+    "shortAnswer": "Hold out cases the prompt or model selection team has not tuned against, including different phrasing and separate examples of high-risk decisions."
+  },
+  {
+    "title": "What should you log for a retrieval failure?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Record the retrieval version, applicable filters, and IDs and revisions of evidence returned, without storing unnecessary customer content.",
+      "### What to check",
+      "A trace should show whether the relevant document was missing, filtered out or ranked too low. Where logs are subject to access or retention rules, retain those controls rather than copying source passages into a wider log. [Reference](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators)."
+    ],
+    "path": "/blog/what-to-log-for-a-retrieval-failure",
+    "description": "Record the retrieval version, applicable filters, and IDs and revisions of evidence returned, without storing unnecessary customer content.",
+    "searchTitle": "What should you log for a retrieval failure? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/debugging-document-backed-ai-answers"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "what should you log for a retrieval failure?",
+    "shortAnswer": "Record the retrieval version, applicable filters, and IDs and revisions of evidence returned, without storing unnecessary customer content."
+  },
+  {
+    "title": "Can an AI answer be wrong even if it cites the right document?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Yes. A real source can be cited for a claim the source does not support, or for a rule that applies to a different audience, date or product.",
+      "### What to check",
+      "Audit the operative clause, not just whether the URL resolves. In a return policy, an enterprise exception may sit next to the public rule; verify which clause actually applies before the assistant states an entitlement. [Reference](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators)."
+    ],
+    "path": "/blog/why-an-ai-citation-can-still-be-wrong",
+    "description": "Yes. A real source can be cited for a claim the source does not support, or for a rule that applies to a different audience, date or product.",
+    "searchTitle": "Can an AI answer be wrong even if it cites the right document? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the practical guide",
+        "href": "/blog/debugging-document-backed-ai-answers"
+      }
+    ],
+    "topic": "AI & automation",
+    "terms": "can an ai answer be wrong even if it cites the right document?",
+    "shortAnswer": "Yes. A real source can be cited for a claim the source does not support, or for a rule that applies to a different audience, date or product."
   }
 ];
