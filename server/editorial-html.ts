@@ -50,11 +50,15 @@ export function editorialHtml(template: string, path: string) {
       toc.map(({id,text})=>'<li><a href="#'+id+'">'+escape(text)+'</a></li>').join("")+'</ul></nav>' : "";
     const graph = { "@context":"https://schema.org","@type":"BlogPosting",headline:article.title,
       description:article.description, url:canonical, mainEntityOfPage:canonical,
-      image:origin+"/profile/fasih.webp", author:{"@type":"Person","@id":origin+"/#fasih",name:author,url:origin+"/about"} };
-    const main = '<main id="main-content" class="detail"><article><a class="back" href="'+(isAnswer?quickAnswersPath:hub)+'">← '+(isAnswer?"Quick answers":"All writing")+'</a><p class="label">'+labelFor(article)+'</p><h1>'+
-      escape(article.title)+'</h1><p class="byline">By <a rel="author" href="/about">'+escape(author)+'</a></p>'+contents+'<div class="prose">'+(lead?'<section class="quick-answer-lead" aria-label="Short answer"><h2>Short answer</h2><p>'+asMarkup(lead)+'</p></section>':'')+body+
+      ...(article.writtenOn ? {dateCreated:article.writtenOn} : {}), image:origin+"/profile/fasih.webp", author:{"@type":"Person","@id":origin+"/#fasih",name:author,url:origin+"/about"} };
+    const parentPath = isAnswer ? quickAnswersPath : hub;
+    const parentName = isAnswer ? "Quick answers" : "All writing";
+    const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:origin+"/"},{"@type":"ListItem",position:2,name:parentName,item:origin+parentPath},{"@type":"ListItem",position:3,name:article.title,item:canonical}]};
+    const written = article.writtenOn ? ' · Written <time datetime="'+escape(article.writtenOn)+'">'+escape(new Date(article.writtenOn+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}))+'</time>' : "";
+    const main = '<main id="main-content" class="detail"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a class="back" href="'+parentPath+'">← '+parentName+'</a></nav><p class="label">'+labelFor(article)+'</p><h1>'+
+      escape(article.title)+'</h1><p class="byline">By <a rel="author" href="/about">'+escape(author)+'</a>'+written+'</p>'+contents+'<div class="prose">'+(lead?'<section class="quick-answer-lead" aria-label="Short answer"><h2>Short answer</h2><p>'+asMarkup(lead)+'</p></section>':'')+body+
       '</div><aside class="related" aria-label="Related reading"><h2>Read next</h2><ul>'+internalLinks(article.links)+'</ul></aside></article></main>';
-    return assemble(template, article.searchTitle, article.description, canonical, "article", graph, main);
+    return assemble(template, article.searchTitle, article.description, canonical, "article", [graph,breadcrumb], main);
   }
   const answersOnly=path===quickAnswersPath;
   const title = answersOnly ? "Quick answers on AI and product delivery | Fasih ur Rehman" : "Technology writing and practical answers | Fasih ur Rehman";

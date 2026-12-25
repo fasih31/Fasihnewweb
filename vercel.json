@@ -90,6 +90,30 @@
       "destination": "/editorial-render/why-an-ai-citation-can-still-be-wrong"
     },
     {
+      "source": "/blog/marketplace-product-vs-offer",
+      "destination": "/editorial-render/marketplace-product-vs-offer"
+    },
+    {
+      "source": "/blog/marketplace-seller-onboarding-first-order",
+      "destination": "/editorial-render/marketplace-seller-onboarding-first-order"
+    },
+    {
+      "source": "/blog/marketplace-product-id-vs-seller-sku",
+      "destination": "/editorial-render/marketplace-product-id-vs-seller-sku"
+    },
+    {
+      "source": "/blog/when-to-hide-stale-marketplace-offer",
+      "destination": "/editorial-render/when-to-hide-stale-marketplace-offer"
+    },
+    {
+      "source": "/blog/when-is-marketplace-seller-activated",
+      "destination": "/editorial-render/when-is-marketplace-seller-activated"
+    },
+    {
+      "source": "/blog/marketplace-time-to-first-order",
+      "destination": "/editorial-render/marketplace-time-to-first-order"
+    },
+    {
       "source": "/blog/answers",
       "destination": "/editorial-render/answers"
     },
