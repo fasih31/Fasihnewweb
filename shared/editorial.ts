@@ -1238,5 +1238,157 @@ export const editorial: Editorial[] = [
     "topic": "AI & automation",
     "terms": "can an ai answer be wrong even if it cites the right document?",
     "shortAnswer": "Yes. A real source can be cited for a claim the source does not support, or for a rule that applies to a different audience, date or product."
+  },
+  {
+    "title": "Product and offer data: how to design a multi-seller catalogue",
+    "kind": "article",
+    "body": [
+      "A marketplace can have ten sellers for the same laptop without needing ten copies of its technical specification. But those sellers may offer different prices, delivery dates and warranty terms. The product describes what the buyer is buying; the offer describes who is selling it and under which conditions.",
+      "### Give the product and the offer different identities",
+      "Keep a product or variant identifier for the shared catalogue. Use a separate offer identifier tied to the seller and variant, keeping the seller’s own SKU as a mapping rather than a universal key. Seller-specific stock, price, currency and fulfillment promises belong on the offer. [Schema.org’s Offer type](https://schema.org/Offer) is a useful public example of modelling a commercial proposition separately from the thing being offered.",
+      "Imagine two fictional sellers supplying the same 16 GB laptop. Seller A offers it for AED 2,400 with two-day delivery; Seller B offers AED 2,350 with a five-day lead time. The buyer should see one comparable specification, two offers, and clearly attributed terms. Do not merge models with different RAM or warranty coverage as if they were identical.",
+      "### Decide who can change each field",
+      "The marketplace operator governs canonical product identity and classification. Sellers manage their own permitted commercial terms. Catalogue corrections and offer changes should be distinguishable in the audit trail; a seller withdrawing an offer should not remove another seller’s listing or erase a completed order. A historical order should retain the accepted commercial terms even after the current offer changes.",
+      "### Treat stock as a time-sensitive claim",
+      "Record the source and freshness of inventory and price. A feed import that has not run for days is not evidence of present availability. Set a freshness threshold appropriate to the category, revalidate before accepting an order, and show uncertainty when you cannot confirm stock. [Google Merchant Center’s product data specification](https://support.google.com/merchants/answer/7052112?hl=en) provides a concrete example of the importance of consistent price and availability between product data, landing pages and checkout.",
+      "Run an acceptance test covering different sellers, a withdrawn offer, a changed price during checkout and an out-of-date feed. Success is not merely a searchable catalogue. It is a buyer being able to select an accurate offer, order from the intended seller and retain evidence of the terms accepted."
+    ],
+    "path": "/blog/marketplace-product-vs-offer",
+    "description": "Design a catalogue that separates product identity from seller-specific price, stock and fulfillment.",
+    "searchTitle": "Product and offer data: how to design a multi-seller catalogue | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "When to hide a stale offer",
+        "href": "/blog/when-to-hide-stale-marketplace-offer"
+      },
+      {
+        "text": "Product identifier or seller SKU?",
+        "href": "/blog/marketplace-product-id-vs-seller-sku"
+      },
+      {
+        "text": "Quote versions in enterprise ordering",
+        "href": "/blog/quote-versions-in-enterprise-ordering"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "marketplace catalogue product offer supplier SKU inventory price seller data model"
+  },
+  {
+    "title": "Design seller onboarding around the first successful order",
+    "kind": "article",
+    "body": [
+      "Seller onboarding is not complete when an account has been created. The buyer needs a valid offer, a reliable delivery promise, and a supplier who knows what to do when the first order arrives. I would build the onboarding journey backwards from that moment.",
+      "### Define readiness by capability, not a single checkbox",
+      "Separate registration, business review, catalogue preparation, fulfillment setup, payment readiness where applicable, and first-order validation. Each state should have its own owner, an evidence requirement and the next action. A seller may be allowed to prepare draft listings before the relevant checks are complete, but a draft should not silently become orderable.",
+      "As a concrete example of delegating a specialist step, [Stripe Connect hosted onboarding](https://docs.stripe.com/connect/hosted-onboarding) lets a platform direct connected accounts to a provider-hosted onboarding journey. Returning from a third-party journey is an event; design your own readiness gate around confirmed provider state and the applicable business requirements, not merely a return page.",
+      "### Test the seller's first day",
+      "Suppose a fictional marketplace signs up a small office-equipment distributor. Ask the distributor to create a variant with a clear delivery area, upload an offer, inspect an order notification, acknowledge fulfillment and handle a simulated cancellation. The operator should verify the handoff and support contact before promoting real traffic. Use a test order that cannot charge a real customer or create a real shipment.",
+      "### Measure time to value, not just registrations",
+      "Track time from registration to first orderable offer, then time to first successfully fulfilled order. Segment by seller type, category and geography. Also count approved sellers with no active offers and live offers that cannot be delivered to the intended audience. These measures show whether the marketplace has supply buyers can actually use.",
+      "Keep the onboarding checklist visible to sellers, including why an action is blocked and how to correct it. A clear pending status is more useful than sending another generic reminder to complete a profile."
+    ],
+    "path": "/blog/marketplace-seller-onboarding-first-order",
+    "description": "A practical readiness checklist for bringing marketplace sellers from registration to their first fulfilled order.",
+    "searchTitle": "Design seller onboarding around the first successful order | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "When is a seller activated?",
+        "href": "/blog/when-is-marketplace-seller-activated"
+      },
+      {
+        "text": "How to measure time to first order",
+        "href": "/blog/marketplace-time-to-first-order"
+      },
+      {
+        "text": "How to model product and offer data",
+        "href": "/blog/marketplace-product-vs-offer"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "seller onboarding marketplace activation readiness first order catalogue workflow fulfillment"
+  },
+  {
+    "title": "Should a marketplace product ID be the same as a seller SKU?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Generally no. A platform product or variant ID identifies the shared catalogue item; a seller SKU identifies the item in a seller’s own inventory.",
+      "### What to check",
+      "Keep the mapping scoped to the seller. Two distributors can both use SKU 001 for different items, so treating that value as globally unique risks connecting the wrong stock to the wrong product. Review the [Schema.org Offer definition](https://schema.org/Offer) for an example of separate offer attributes."
+    ],
+    "path": "/blog/marketplace-product-id-vs-seller-sku",
+    "description": "Generally no. A platform product or variant ID identifies the shared catalogue item; a seller SKU identifies the item in a seller’s own inventory.",
+    "searchTitle": "Should a marketplace product ID be the same as a seller SKU? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the catalogue design guide",
+        "href": "/blog/marketplace-product-vs-offer"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "marketplace product ID variant seller SKU mapping",
+    "shortAnswer": "Generally no. A platform product or variant ID identifies the shared catalogue item; a seller SKU identifies the item in a seller’s own inventory."
+  },
+  {
+    "title": "When should a marketplace hide a stale offer?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Suppress orderability when the offer’s stock or price cannot be confirmed within a freshness threshold defined for that category.",
+      "### What to check",
+      "Do not necessarily delete the listing: keep it for seller correction, preserve order history and recheck before restoring it. For example, a seller’s next-day delivery promise should not remain selectable after inventory updates stop. [Google’s product data specification](https://support.google.com/merchants/answer/7052112?hl=en) explains why consistent availability matters."
+    ],
+    "path": "/blog/when-to-hide-stale-marketplace-offer",
+    "description": "Suppress orderability when the offer’s stock or price cannot be confirmed within a freshness threshold defined for that category.",
+    "searchTitle": "When should a marketplace hide a stale offer? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the catalogue design guide",
+        "href": "/blog/marketplace-product-vs-offer"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "stale stock price feed catalogue offer availability",
+    "shortAnswer": "Suppress orderability when the offer’s stock or price cannot be confirmed within a freshness threshold defined for that category."
+  },
+  {
+    "title": "When is a marketplace seller actually activated?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Define activation as a seller able to accept an eligible order with at least one verified orderable offer, not just a completed signup.",
+      "### What to check",
+      "Track separate business, catalogue and fulfillment readiness states, and payment provider readiness where relevant. If a seller has no active offer, show that as a distinct reason they cannot transact yet."
+    ],
+    "path": "/blog/when-is-marketplace-seller-activated",
+    "description": "Define activation as a seller able to accept an eligible order with at least one verified orderable offer, not just a completed signup.",
+    "searchTitle": "When is a marketplace seller actually activated? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the onboarding guide",
+        "href": "/blog/marketplace-seller-onboarding-first-order"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "marketplace seller activation readiness first listing supplier onboarding",
+    "shortAnswer": "Define activation as a seller able to accept an eligible order with at least one verified orderable offer, not just a completed signup."
+  },
+  {
+    "title": "How should a marketplace measure time to first order?",
+    "kind": "answer",
+    "body": [
+      "**My answer:** Measure elapsed time from seller registration to its first successfully fulfilled order; separately measure time until the first orderable offer.",
+      "### What to check",
+      "Define the start and end events consistently and report the median with the share of registered sellers who have never reached the endpoint. Otherwise the metric hides sellers who dropped out before they could fulfill anything."
+    ],
+    "path": "/blog/marketplace-time-to-first-order",
+    "description": "Measure elapsed time from seller registration to its first successfully fulfilled order; separately measure time until the first orderable offer.",
+    "searchTitle": "How should a marketplace measure time to first order? | Fasih ur Rehman",
+    "links": [
+      {
+        "text": "Read the onboarding guide",
+        "href": "/blog/marketplace-seller-onboarding-first-order"
+      }
+    ],
+    "topic": "Platforms & delivery",
+    "terms": "seller onboarding metric first fulfilled order activation time to value marketplace",
+    "shortAnswer": "Measure elapsed time from seller registration to its first successfully fulfilled order; separately measure time until the first orderable offer."
   }
 ];
