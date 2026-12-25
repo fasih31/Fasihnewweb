@@ -2,7 +2,7 @@
 export type Editorial = {
   title: string; kind: "article" | "answer"; path: string; description: string; searchTitle: string;
   body: string[]; links: { text: string; href: string }[];
-  topic?: string; terms?: string; shortAnswer?: string;
+  topic?: string; terms?: string; shortAnswer?: string; writtenOn?: string;
 };
 export const editorial: Editorial[] = [
   {
@@ -1254,6 +1254,7 @@ export const editorial: Editorial[] = [
       "Run an acceptance test covering different sellers, a withdrawn offer, a changed price during checkout and an out-of-date feed. Success is not merely a searchable catalogue. It is a buyer being able to select an accurate offer, order from the intended seller and retain evidence of the terms accepted."
     ],
     "path": "/blog/marketplace-product-vs-offer",
+    "writtenOn": "2026-12-25",
     "description": "Design a catalogue that separates product identity from seller-specific price, stock and fulfillment.",
     "searchTitle": "Product and offer data: how to design a multi-seller catalogue | Fasih ur Rehman",
     "links": [
@@ -1288,6 +1289,7 @@ export const editorial: Editorial[] = [
       "Keep the onboarding checklist visible to sellers, including why an action is blocked and how to correct it. A clear pending status is more useful than sending another generic reminder to complete a profile."
     ],
     "path": "/blog/marketplace-seller-onboarding-first-order",
+    "writtenOn": "2026-12-25",
     "description": "A practical readiness checklist for bringing marketplace sellers from registration to their first fulfilled order.",
     "searchTitle": "Design seller onboarding around the first successful order | Fasih ur Rehman",
     "links": [
@@ -1316,6 +1318,7 @@ export const editorial: Editorial[] = [
       "Keep the mapping scoped to the seller. Two distributors can both use SKU 001 for different items, so treating that value as globally unique risks connecting the wrong stock to the wrong product. Review the [Schema.org Offer definition](https://schema.org/Offer) for an example of separate offer attributes."
     ],
     "path": "/blog/marketplace-product-id-vs-seller-sku",
+    "writtenOn": "2026-12-25",
     "description": "Generally no. A platform product or variant ID identifies the shared catalogue item; a seller SKU identifies the item in a seller’s own inventory.",
     "searchTitle": "Should a marketplace product ID be the same as a seller SKU? | Fasih ur Rehman",
     "links": [
@@ -1337,6 +1340,7 @@ export const editorial: Editorial[] = [
       "Do not necessarily delete the listing: keep it for seller correction, preserve order history and recheck before restoring it. For example, a seller’s next-day delivery promise should not remain selectable after inventory updates stop. [Google’s product data specification](https://support.google.com/merchants/answer/7052112?hl=en) explains why consistent availability matters."
     ],
     "path": "/blog/when-to-hide-stale-marketplace-offer",
+    "writtenOn": "2026-12-25",
     "description": "Suppress orderability when the offer’s stock or price cannot be confirmed within a freshness threshold defined for that category.",
     "searchTitle": "When should a marketplace hide a stale offer? | Fasih ur Rehman",
     "links": [
@@ -1358,6 +1362,7 @@ export const editorial: Editorial[] = [
       "Track separate business, catalogue and fulfillment readiness states, and payment provider readiness where relevant. If a seller has no active offer, show that as a distinct reason they cannot transact yet."
     ],
     "path": "/blog/when-is-marketplace-seller-activated",
+    "writtenOn": "2026-12-25",
     "description": "Define activation as a seller able to accept an eligible order with at least one verified orderable offer, not just a completed signup.",
     "searchTitle": "When is a marketplace seller actually activated? | Fasih ur Rehman",
     "links": [
@@ -1379,6 +1384,7 @@ export const editorial: Editorial[] = [
       "Define the start and end events consistently and report the median with the share of registered sellers who have never reached the endpoint. Otherwise the metric hides sellers who dropped out before they could fulfill anything."
     ],
     "path": "/blog/marketplace-time-to-first-order",
+    "writtenOn": "2026-12-25",
     "description": "Measure elapsed time from seller registration to its first successfully fulfilled order; separately measure time until the first orderable offer.",
     "searchTitle": "How should a marketplace measure time to first order? | Fasih ur Rehman",
     "links": [
